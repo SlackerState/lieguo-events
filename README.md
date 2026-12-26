@@ -27,7 +27,7 @@
 - `title` 十四个字以内，`why` 四十字上下。每件二到四种批法，`do` 十来个字。
 - `then` 后续：几季以后（`after`）、有几成会来（`chance`）、接哪一件（`event`）。加 `"to": "near"` 就推给一个邻国。
 - `"follow": true` 只当后续，自己不会冒出来。
-- `need` 不满足就不来，`more` 满足了更容易来：`army` 有兵、`war` 在打仗、`peace` 没打仗、`poor` 国库空、`rich` 国库满、`hungry` 缺粮、`plenty` 粮多、`dear` 物价贵、`low` 民心低、`high` 民心高、`big` 三座镇以上、`tired` 兵累、`spring` `summer` `autumn` `winter`、`jobs` 有工程、`unknown` 还有没探明的地、`late` 不是头一个时代、`debt` 欠着债、`fading` 国势在衰。
+- `need` 不满足就不来，`more` 满足了更容易来：`army` 有兵、`war` 在打仗、`peace` 没打仗、`poor` 国库空、`rich` 国库满、`hungry` 缺粮、`plenty` 粮多、`dear` 物价贵、`low` 民心低、`high` 民心高、`big` 三座镇以上、`tired` 兵累、`spring` `summer` `autumn` `winter`、`jobs` 有工程、`unknown` 还有没探明的地、`late` 不是头一个时代、`debt` 欠着债、`fading` 国势在衰、`sore` 兵有怨气（欠着饷或者太累）。
 - `with` 挑哪种国家：`peace` `war` `near` 挨着、`trade` 通商、`ahead` 有我们不会的科技、`cold` 交情差、`friend` 交情好。
 - `at` 挑哪种镇：`coast` 海边、`hill` 山地、`valley` 河谷。
 
@@ -39,7 +39,7 @@
 | `silver` `grain` `iron` | 国库的银、粮、铁 | 40、30、24 |
 | `lore` `fame` `all` | 学问、名声、全国民心 | 16、10、5 |
 | `town` `mayor` `folk` `ruin` | 那座镇的民心、镇长的忠心、户数、毁一处工程 | 16、20、20、1 |
-| `rel` `cause` | 和那国的交情、几季里对它占着理 | 20、8 |
+| `rel` `cause` `spy` | 和那国的交情、几季里对它占着理、几季里看得清它的兵和库房 | 20、8、4 |
 | `men` `drill` `tired` | 兵、操练、兵累不累 | 20、1、10 |
 | `court` `shake` `price` | 各官的忠心、朝局几季不稳、物价涨几成分 | 12、4、8 |
 | `job` `map` `hint` `hire` | 工程慢几季、探明几处、一份图纸、添一位多大本事的人 | 2、8、1、95 |

@@ -1,6 +1,6 @@
 {
 "format": 1,
-"version": 2,
+"version": 3,
 "date": "2026-12-26",
 
 "events": {
@@ -807,7 +807,107 @@
 		"ways": [
 			{"do": "请他们回来", "gain": {"silver": -6, "court": 2}},
 			{"do": "招新的", "gain": {"hire": 60, "silver": -3}},
-			{"do": "凑合着", "gain": {"court": -2, "lore": -4}}]}
+			{"do": "凑合着", "gain": {"court": -2, "lore": -4}}]},
+	"caravan": {"post": "fin", "title": "一队行商求见", "why": "他们愿意先交一笔现钱，换这一季在各镇随便开价。", "more": ["poor", "hungry"],
+		"ways": [
+			{"do": "收钱放行", "gain": {"silver": 20, "all": -4}, "then": [{"event": "caravandear", "after": 2, "chance": 0.7}]},
+			{"do": "照规矩抽税", "gain": {"silver": 6}, "then": [{"event": "caravanagain", "after": 4, "chance": 0.5}]},
+			{"do": "叫他们运粮来", "gain": {"silver": -12, "grain": 24}, "then": [{"event": "caravanmold", "after": 2, "chance": 0.4}]}]},
+	"caravandear": {"post": "fin", "title": "行商把价抬上了天", "why": "他们举着官府的条子，一匹布要三匹的钱，各镇都有人来告。", "follow": true,
+		"ways": [
+			{"do": "收回条子，退一半钱", "gain": {"silver": -10, "all": 3, "fame": 1}},
+			{"do": "给他们定个最高价", "gain": {"luck": [0.6, {"all": 2, "price": -2}, {"price": 3}]}},
+			{"do": "说好的事，不改", "gain": {"all": -2, "fame": -2}}]},
+	"caravanagain": {"post": "fin", "title": "那队行商又来了", "why": "他们说这里规矩清楚，这回多带了十几辆车。", "follow": true,
+		"ways": [
+			{"do": "照旧抽税", "gain": {"silver": 10}},
+			{"do": "盖间货栈，请他们常驻", "gain": {"silver": -8, "last": {"for": 5, "name": "行商常驻", "gain": {"silver": 3}}}},
+			{"do": "托他们捎铁来", "gain": {"silver": -8, "iron": 12}}]},
+	"caravanmold": {"post": "fin", "title": "运来的粮里有霉米", "why": "压在底下的几袋一捏就成了粉，领头的说是路上淋了雨。", "follow": true,
+		"ways": [
+			{"do": "找他们赔", "gain": {"luck": [0.6, {"grain": 9}, {"fame": -2}]}},
+			{"do": "霉的全烧掉", "gain": {"grain": -5, "all": 1}},
+			{"do": "掺着好米发下去", "gain": {"grain": 5, "all": -3}}]},
+	"trample": {"post": "war", "about": "town", "title": "兵踩坏了庄稼", "why": "{镇}的人拦着营门，要军中给个说法。带头踩的是几个老兵。", "need": ["army"], "more": ["summer", "autumn"],
+		"ways": [
+			{"do": "赔钱", "gain": {"purse": -6, "town": 8}, "then": [{"event": "tramplethanks", "after": 3, "chance": 0.4}]},
+			{"do": "当众责罚", "gain": {"town": 8, "tired": 3}, "then": [{"event": "tramplegrudge", "after": 2, "chance": 0.5}]},
+			{"do": "赶走他们", "gain": {"town": -9, "tired": -2}, "then": [{"event": "trampleroad", "after": 2, "chance": 0.7}]}]},
+	"tramplethanks": {"post": "war", "about": "town", "title": "{镇}给营里送来新粮", "why": "上回踩坏的那片地又长起来了，他们记得军中赔过钱。", "follow": true,
+		"ways": [
+			{"do": "收下，回几匹布", "gain": {"purse": -3, "town": 5, "tired": -3}},
+			{"do": "照市价买下", "gain": {"purse": -4, "grain": 10}},
+			{"do": "派兵去帮着收割", "gain": {"town": 7, "tired": 2}}]},
+	"tramplegrudge": {"post": "war", "title": "挨罚的老兵不肯出操", "why": "他说替百姓出气的人有，替弟兄说话的人一个也没有。", "follow": true,
+		"ways": [
+			{"do": "请他喝顿酒", "gain": {"purse": -3, "tired": -3}},
+			{"do": "调他去教新兵", "gain": {"purse": -2, "drill": 0.2}},
+			{"do": "除名", "gain": {"men": -4, "tired": 2}}]},
+	"trampleroad": {"post": "war", "about": "town", "title": "{镇}的人堵了粮道", "why": "他们把犁横在路上，说什么时候认错，什么时候让路。", "follow": true,
+		"ways": [
+			{"do": "低头赔个不是", "gain": {"purse": -5, "town": 9}},
+			{"do": "绕远路", "gain": {"grain": -4, "tired": 4}},
+			{"do": "把人拖开", "gain": {"town": -10, "fame": -4}}]},
+	"runaway": {"post": "war", "title": "有人开小差", "why": "夜里跑了十几个兵，天亮抓回来一半。", "need": ["army", "sore"], "more": ["sore", "tired"],
+		"ways": [
+			{"do": "补发饷钱", "gain": {"purse": -10, "tired": -6}, "then": [{"event": "runawayback", "after": 2, "chance": 0.5}]},
+			{"do": "杀一儆百", "gain": {"tired": -4, "fame": -6}, "then": [{"event": "runawaykin", "after": 1, "chance": 0.7}]},
+			{"do": "放他们回家", "gain": {"men": -8, "all": 2}, "then": [{"event": "runawayask", "after": 3, "chance": 0.5}]}]},
+	"runawayback": {"post": "war", "title": "跑掉的几个自己回来了", "why": "他们站在营门口不敢进，说家里听见发了饷，把人赶了回来。", "follow": true,
+		"ways": [
+			{"do": "收下，既往不咎", "gain": {"men": 7}},
+			{"do": "收下，先扫三个月马厩", "gain": {"men": 4, "drill": 0.2}},
+			{"do": "不收，营里不缺人", "gain": {"drill": 0.2, "all": -1}}]},
+	"runawaykin": {"post": "war", "about": "town", "title": "{镇}来了一家人领尸首", "why": "老母亲走了三天路，只问一句：他到底犯了多大的罪。", "follow": true,
+		"ways": [
+			{"do": "给一笔抚恤", "gain": {"purse": -5, "town": 6, "fame": 2}},
+			{"do": "把军法念给她听", "gain": {"town": -6, "drill": 0.1}},
+			{"do": "不让进营门", "gain": {"town": -8, "fame": -3}}]},
+	"runawayask": {"post": "war", "title": "又有人想回家", "why": "上回放走的人在家种上了地，营里有人照着样子来请假。", "follow": true,
+		"ways": [
+			{"do": "农忙准假，轮着回", "gain": {"tired": -4, "all": 1, "drill": -0.2}},
+			{"do": "一个都不准", "gain": {"tired": 4}},
+			{"do": "想走的走，留下的加饷", "gain": {"men": -8, "purse": -4, "drill": 0.3}}]},
+	"scholar": {"post": "learn", "title": "有位先生来投", "why": "他走过不少地方，想找个肯听他说话的官府。",
+		"ways": [
+			{"do": "留下讲学", "gain": {"purse": -8, "lore": 14}, "then": [{"event": "scholarfull", "after": 4, "chance": 0.6}]},
+			{"do": "荐他做官", "gain": {"hire": 76}, "then": [{"event": "scholarfriend", "after": 3, "chance": 0.5}]},
+			{"do": "送盘缠打发", "gain": {"purse": -2, "fame": 4}, "then": [{"event": "scholarnotes", "after": 4, "chance": 0.5}]}]},
+	"scholarfull": {"post": "learn", "title": "听先生讲学的坐不下了", "why": "有几个是从别国走来的，鞋底都磨穿了，站在窗外听。", "follow": true,
+		"ways": [
+			{"do": "再盖两间屋", "gain": {"purse": -8, "last": {"for": 4, "name": "先生讲学", "gain": {"lore": 3}}}},
+			{"do": "挑个好的留用", "gain": {"hire": 70}},
+			{"do": "请学生回各镇去教", "gain": {"all": 2, "fame": 2}}]},
+	"scholarfriend": {"post": "learn", "title": "那位先生荐来一位同乡", "why": "他说这个人比他强，就是脾气大，得有人受得了。", "follow": true,
+		"ways": [
+			{"do": "请来", "gain": {"purse": -4, "hire": 84, "court": -3}},
+			{"do": "先出道题考考他", "gain": {"luck": [0.6, {"hire": 80}, {"fame": -2}]}},
+			{"do": "谢过，不请", "gain": {"fame": 1}}]},
+	"scholarnotes": {"post": "learn", "title": "先生把我们写进了游记", "why": "书里说，这里的官府客气，就是不留人。", "follow": true,
+		"ways": [
+			{"do": "买一批送人", "gain": {"purse": -4, "fame": 5}},
+			{"do": "请他回来讲几天", "gain": {"purse": -5, "lore": 9}},
+			{"do": "一笑了之", "gain": {"fame": 1}}]},
+	"rumor": {"post": "learn", "about": "nation", "title": "从{国}来了位客人", "why": "他说在那边的衙门里当过差，肯把见闻卖给你。是真是假，花了钱才知道。",
+		"ways": [
+			{"do": "买下", "gain": {"purse": -6, "spy": 3}, "then": [{"event": "rumormore", "after": 3, "chance": 0.5}]},
+			{"do": "套几句话", "gain": {"luck": [0.4, {"spy": 1}, {}]}, "then": [{"event": "rumormore", "after": 2, "chance": 0.3}]},
+			{"do": "交还给他们", "gain": {"rel": 8}}]},
+	"rumormore": {"post": "learn", "about": "nation", "title": "卖见闻的客人又来了", "why": "他说上回只讲了一半，{国}的事，另一半更值钱。", "follow": true,
+		"ways": [
+			{"do": "再买一回", "gain": {"purse": -8, "luck": [0.6, {"spy": 4, "lore": 6}, {}]}},
+			{"do": "留他在学馆当差", "gain": {"purse": -4, "hire": 62, "rel": -3}},
+			{"do": "送客", "gain": {}}]},
+	"letterwall": {"post": "head", "title": "烧掉的信贴上了墙", "why": "那封没署名的信有人留了底，一夜之间贴了半条街，过路的都停下来念。", "follow": true,
+		"ways": [
+			{"do": "出告示，说会查清楚", "gain": {"all": 2, "court": -4}},
+			{"do": "撕干净，不许再提", "gain": {"court": 2, "all": -2, "fame": -2}},
+			{"do": "请大家有话当面说", "gain": {"purse": -3, "fame": 3}}]},
+	"letterguess": {"post": "head", "title": "衙门里在猜信是谁写的", "why": "那封没署名的信传开了，人人都在比对笔迹，正经公文压了一桌。", "follow": true,
+		"ways": [
+			{"do": "不许再猜", "gain": {"court": 3, "fame": -1}},
+			{"do": "设个投信的箱子", "gain": {"purse": -4, "all": 2, "fame": 1}},
+			{"do": "由他们去", "gain": {"court": -4}}]}
 },
 
 "sagas": {
