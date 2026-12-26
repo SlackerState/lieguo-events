@@ -1,0 +1,1088 @@
+{
+"format": 1,
+"version": 2,
+"date": "2026-12-26",
+
+"events": {
+	"exile": {"about": "nation", "post": "head", "title": "{国}逃来一位官", "why": "他说那边容不下他，愿意替你做事。", "with": ["peace"],
+		"ways": [
+			{"do": "收留", "gain": {"hire": 84, "rel": -11}, "then": [{"event": "exilepays", "after": 4, "chance": 0.7}]},
+			{"do": "送回去", "gain": {"fame": -3, "rel": 9}, "then": [{"event": "exileword", "after": 3, "chance": 0.5}]},
+			{"do": "给路费打发", "gain": {"fame": 3, "purse": -3}}]},
+	"feud": {"about": "town", "post": "head", "title": "两镇争水", "why": "{镇}和邻镇为一条渠打了起来，都说自己占理。", "need": ["big"],
+		"ways": [
+			{"do": "判{镇}赢", "gain": {"all": -2, "town": 9}},
+			{"do": "各打五十板", "gain": {"fame": 2, "mayor": -5, "town": -5}},
+			{"do": "出钱另挖一条", "gain": {"all": 1, "purse": -6, "town": 6}}]},
+	"guest": {"about": "nation", "post": "head", "title": "{国}派人来访", "why": "客人带着薄礼，看样子是来探口风的。", "with": ["peace"],
+		"ways": [
+			{"do": "摆宴款待", "gain": {"purse": -6, "rel": 10}},
+			{"do": "照常接见", "gain": {"rel": 3}},
+			{"do": "晾他三天", "gain": {"all": 1, "rel": -8}, "then": [{"event": "guestgrudge", "after": 3, "chance": 0.5}]}]},
+	"oldman": {"post": "head", "title": "老臣进言", "why": "他劝你把宴席、仪仗都省了，把钱用到正处。", "more": ["rich"],
+		"ways": [
+			{"do": "听他的", "gain": {"fame": -3, "silver": 8}, "then": [{"event": "plainlife", "after": 3, "chance": 0.5}]},
+			{"do": "赏他，照旧", "gain": {"all": 1, "purse": -3}},
+			{"do": "请他去学馆讲讲", "gain": {"lore": 4}}]},
+	"plaque": {"about": "town", "post": "head", "title": "{镇}的镇长想要块匾", "why": "他说祖上三代守着这座镇，想求元首题个字。",
+		"ways": [
+			{"do": "题了，再送份礼", "gain": {"mayor": 16, "purse": -4}, "then": [{"event": "plaquesell", "after": 3, "chance": 0.5}]},
+			{"do": "题一块", "gain": {"all": -1, "mayor": 7}},
+			{"do": "不题", "gain": {"mayor": -7}}]},
+	"birthday": {"post": "head", "title": "元首生辰", "why": "各镇都备了礼，有的镇为这份礼借了钱。",
+		"ways": [
+			{"do": "礼全退回去", "gain": {"all": 3, "fame": 2}},
+			{"do": "收下，摆席还礼", "gain": {"purse": -6, "court": 5}},
+			{"do": "折成银子入库", "gain": {"silver": 14, "all": -3}}]},
+	"sedan": {"post": "head", "title": "有人拦轿喊话", "why": "一个书生当街念了十条过失，围着听的人越来越多。", "more": ["low"],
+		"ways": [
+			{"do": "下轿听完", "gain": {"all": 2, "fame": 2}, "then": [{"event": "scholarten", "after": 2, "chance": 0.7}]},
+			{"do": "请回去慢慢谈", "gain": {"purse": -3, "lore": 4}},
+			{"do": "押走", "gain": {"all": -3, "court": 2}, "then": [{"event": "jailedscholar", "after": 2, "chance": 0.8}]}]},
+	"askaid": {"post": "head", "about": "nation", "title": "{国}遭了灾，来借粮", "why": "使者跪着不起，说那边树皮都吃光了。", "need": ["plenty"], "with": ["peace"],
+		"ways": [
+			{"do": "送他们", "gain": {"grain": -16, "rel": 12, "fame": 3}, "then": [{"event": "aidthanks", "after": 4, "chance": 0.8}]},
+			{"do": "卖给他们", "gain": {"grain": -16, "silver": 22, "rel": -3}},
+			{"do": "自己也不够", "gain": {"rel": -7}, "then": [{"event": "aidgrudge", "after": 5, "chance": 0.6}]}]},
+	"weddings": {"post": "head", "about": "town", "title": "两镇结了亲家", "why": "{镇}和邻镇的镇长要做儿女亲家，请你去证婚。", "need": ["big"],
+		"ways": [
+			{"do": "去，备一份厚礼", "gain": {"purse": -5, "mayor": 10, "court": 3}},
+			{"do": "写副对联送去", "gain": {"mayor": 4}},
+			{"do": "不许：怕他们抱成一团", "gain": {"mayor": -12, "court": -2}}]},
+	"palace": {"post": "head", "title": "大殿漏雨", "why": "开着会，雨水顺着柱子往下流，几个老臣撑起了伞。",
+		"ways": [
+			{"do": "大修", "gain": {"silver": -14, "court": 5, "fame": 2}},
+			{"do": "补几片瓦", "gain": {"purse": -3}},
+			{"do": "正好，让大家看看我们多省", "gain": {"fame": 3, "court": -3}}]},
+	"tworows": {"post": "head", "title": "两派人在朝上吵", "why": "一边说该打出去，一边说该先吃饱，吵到掀了桌子。", "more": ["war", "cold"],
+		"ways": [
+			{"do": "站强硬的一边", "gain": {"court": -3, "drill": 0.3, "all": -1}},
+			{"do": "站吃饱的一边", "gain": {"grain": 8, "court": -3}},
+			{"do": "各打五十板", "gain": {"court": -5, "fame": 3}}]},
+	"gifthorse": {"post": "head", "about": "nation", "title": "{国}送来一匹神马", "why": "通体雪白，还附了一封客气得过分的信。", "with": ["peace"],
+		"ways": [
+			{"do": "收下，回一份礼", "gain": {"purse": -6, "rel": 9}},
+			{"do": "转送给军中", "gain": {"drill": 0.3, "rel": -4}},
+			{"do": "退回去，问他想要什么", "gain": {"rel": -6}, "then": [{"event": "horsetruth", "after": 2, "chance": 0.7}]}]},
+	"sickness": {"post": "head", "title": "元首病了几天", "why": "案上的公文堆成了山，底下已经有人在打听下一位是谁。",
+		"ways": [
+			{"do": "带病上朝", "gain": {"court": 4, "fame": 1}},
+			{"do": "放手给大家办", "gain": {"court": 6}, "then": [{"event": "tookcharge", "after": 2, "chance": 0.6}]},
+			{"do": "放话说病好了", "gain": {"luck": [0.6, {"court": 2}, {"shake": 2}]}}]},
+	"tombstone": {"post": "head", "title": "要不要立功德碑", "why": "几位镇长凑了钱，要给元首立一座碑。", "more": ["high"],
+		"ways": [
+			{"do": "立", "gain": {"court": 4, "all": -2, "fame": 3}, "then": [{"event": "stonecrack", "after": 5, "chance": 0.5}]},
+			{"do": "碑文改成修路人的名字", "gain": {"all": 3, "fame": 2}},
+			{"do": "钱拿去修学堂", "gain": {"lore": 8, "court": -2}}]},
+	"newbornmany": {"post": "head", "title": "这一年添丁多", "why": "各镇报上来的新生儿比往年多了一半，仓里的米也下得快。", "need": ["high"],
+		"ways": [
+			{"do": "每家发一斗米", "gain": {"grain": -12, "all": 3}, "then": [{"event": "grownup", "after": 6, "chance": 0.7}]},
+			{"do": "记进册子，日后好征税", "gain": {"silver": 6}, "then": [{"event": "grownup", "after": 6, "chance": 0.4}]},
+			{"do": "不管", "gain": {}}]},
+	"scholarten": {"post": "head", "title": "那位书生写了第十一条", "why": "他把你听进去的几条写成了文章，也写了你没做的那几条。", "follow": true,
+		"ways": [
+			{"do": "请他来做官", "gain": {"hire": 88, "court": -2}},
+			{"do": "照着改", "gain": {"silver": -8, "all": 3}},
+			{"do": "一笑了之", "gain": {"fame": 2}}]},
+	"jailedscholar": {"post": "head", "title": "书生在牢里绝食", "why": "学馆的人在门外站了一夜，谁劝也不走。", "follow": true,
+		"ways": [
+			{"do": "放人，赔不是", "gain": {"fame": -2, "all": 3, "lore": 4}},
+			{"do": "放人，赶出城", "gain": {"lore": -6}},
+			{"do": "不放", "gain": {"all": -4, "fame": -4, "last": {"for": 3, "name": "学馆罢课", "gain": {"lore": -3}}}}]},
+	"aidthanks": {"post": "head", "about": "nation", "title": "{国}还礼来了", "why": "那年的粮救了他们几万人，车队排了两里长。", "follow": true,
+		"ways": [
+			{"do": "收下", "gain": {"silver": 16, "iron": 10, "rel": 5}},
+			{"do": "不收，结个盟誓", "gain": {"rel": 14, "fame": 4}},
+			{"do": "只要他们一位匠师", "gain": {"hint": 1}}]},
+	"aidgrudge": {"post": "head", "about": "nation", "title": "{国}记着那年的事", "why": "他们的新书里写着：某年大饥，邻国闭门不纳。", "follow": true,
+		"ways": [
+			{"do": "补送一批粮", "gain": {"grain": -12, "rel": 10}},
+			{"do": "写书驳回去", "gain": {"rel": -6, "lore": 3}},
+			{"do": "不理", "gain": {"last": {"for": 4, "name": "{国}的旧怨", "gain": {"rel": -2}}}}]},
+	"horsetruth": {"post": "head", "about": "nation", "title": "{国}说了实话", "why": "他们想要一处互市，马只是敲门砖。", "follow": true,
+		"ways": [
+			{"do": "准了", "gain": {"silver": 12, "rel": 8}},
+			{"do": "要他们先降价", "gain": {"luck": [0.5, {"silver": 20}, {"rel": -6}]}},
+			{"do": "不准", "gain": {"rel": -6}}]},
+	"tookcharge": {"post": "head", "title": "放出去的权收不回来", "why": "病好了，可底下几位已经习惯了不来问你。", "follow": true,
+		"ways": [
+			{"do": "当众收回", "gain": {"court": -6, "fame": 2}},
+			{"do": "将错就错，给他们名分", "gain": {"court": 5, "all": 1}},
+			{"do": "一个一个谈", "gain": {"purse": -5, "court": 1}}]},
+	"stonecrack": {"post": "head", "title": "功德碑裂了", "why": "好好的天，碑从中间裂开，街上什么说法都有。", "follow": true,
+		"ways": [
+			{"do": "砸了铺路", "gain": {"all": 3, "court": -2}},
+			{"do": "重立一座", "gain": {"silver": -10, "all": -2}},
+			{"do": "说是地动", "gain": {"luck": [0.5, {}, {"fame": -4}]}}]},
+	"exilepays": {"post": "head", "about": "nation", "title": "收留的那位官立了功", "why": "他把{国}的收税办法抄了一份，说是报答。", "follow": true,
+		"ways": [
+			{"do": "照着办", "gain": {"last": {"for": 4, "name": "新税法", "gain": {"silver": 5}}, "rel": -6}},
+			{"do": "升他的职", "gain": {"court": 3, "rel": -4}},
+			{"do": "还给那边，换个人情", "gain": {"rel": 10, "court": -3}}]},
+	"exileword": {"post": "head", "title": "送回去的官叫人杀了", "why": "消息传来，再没有外头的人敢来投你。", "follow": true,
+		"ways": [
+			{"do": "厚葬他的家人", "gain": {"purse": -5, "fame": 3}},
+			{"do": "不提", "gain": {"fame": -3}}]},
+	"plaquesell": {"post": "head", "about": "town", "title": "{镇}的匾挂出了麻烦", "why": "镇长逢人就说元首是他至交，收了好几家的礼。", "follow": true,
+		"ways": [
+			{"do": "把匾摘了", "gain": {"mayor": -14, "town": 6}},
+			{"do": "写信敲打他", "gain": {"mayor": -4}},
+			{"do": "随他去", "gain": {"town": -7}}]},
+	"guestgrudge": {"post": "head", "about": "nation", "title": "{国}也晾了我们三天", "why": "我们的使者在驿馆里坐冷板凳，茶都没人续。", "follow": true,
+		"ways": [
+			{"do": "备厚礼再去", "gain": {"purse": -6, "rel": 10}},
+			{"do": "召他回来", "gain": {"rel": -6, "fame": 2}}]},
+	"plainlife": {"post": "head", "title": "省下来的仪仗有人学", "why": "几个镇也把宴席减了，说是跟元首学的。", "follow": true,
+		"ways": [
+			{"do": "写成规矩", "gain": {"last": {"for": 4, "name": "节俭之风", "gain": {"silver": 4}}, "court": -3}},
+			{"do": "夸几句", "gain": {"all": 2}}]},
+	"arrears": {"about": "town", "post": "fin", "title": "{镇}欠了三季的税", "why": "账册摆在案上，镇长说实在拿不出来。", "more": ["poor"],
+		"ways": [
+			{"do": "一笔勾销", "gain": {"mayor": 5, "town": 9}, "then": [{"event": "arrearsback", "after": 4, "chance": 0.6}]},
+			{"do": "上门去追", "gain": {"silver": 8, "town": -9}, "then": [{"event": "taxflee", "after": 2, "chance": 0.6}]},
+			{"do": "先交一半", "gain": {"silver": 5, "town": -2}}]},
+	"fake": {"post": "fin", "title": "市面上有假钱", "why": "铺子里开始挑钱，买卖做不下去。", "more": ["dear"],
+		"ways": [
+			{"do": "收回来重铸", "gain": {"all": 2, "silver": -10}},
+			{"do": "抓几个造假的", "gain": {"luck": [0.55, {"all": 2, "fame": 2}, {"all": -4}]}, "then": [{"event": "fakeboss", "after": 2, "chance": 0.6}]},
+			{"do": "随它去", "gain": {"all": -4}, "then": [{"event": "fake", "after": 2, "chance": 0.5, "to": "near"}]}]},
+	"hoard": {"post": "fin", "title": "粮商捂着粮不卖", "why": "仓里堆满了，门口挂着“无货”。", "more": ["hungry"],
+		"ways": [
+			{"do": "平价强买", "gain": {"fame": -3, "grain": 18, "silver": -6}, "then": [{"event": "hoardback", "after": 3, "chance": 0.6}]},
+			{"do": "按他的价买", "gain": {"grain": 18, "silver": -15}},
+			{"do": "不管", "gain": {"all": -3}}]},
+	"salt": {"post": "fin", "title": "盐商想包税", "why": "他先交一笔现钱，往后盐价由他定。", "more": ["poor"],
+		"ways": [
+			{"do": "包给他", "gain": {"all": -4, "silver": 14}, "then": [{"event": "saltprice", "after": 3, "chance": 0.8}]},
+			{"do": "自己收", "gain": {"silver": 7}},
+			{"do": "请他捐修路钱", "gain": {"luck": [0.5, {"silver": 8}, {"fame": -2}]}, "then": [{"event": "saltgift", "after": 3, "chance": 0.5}]}]},
+	"wreck": {"about": "town", "post": "fin", "title": "{镇}外有条沉船", "why": "船家说底下有整箱的银子，要先出打捞钱。", "at": ["coast"],
+		"ways": [
+			{"do": "出钱去捞", "gain": {"luck": [0.5, {"silver": 20}, {}], "silver": -8}},
+			{"do": "让船家自己捞，抽成", "gain": {"luck": [0.5, {"silver": 8}, {}]}, "then": [{"event": "wreckbox", "after": 2, "chance": 0.5}]},
+			{"do": "不凑热闹", "gain": {}}]},
+	"bourse": {"post": "fin", "about": "town", "title": "商人想办大集", "why": "{镇}的商会愿意出一半的钱，办一场十天的大集。",
+		"ways": [
+			{"do": "办，免十天的税", "gain": {"silver": -6, "town": 6}, "then": [{"event": "fairfame", "after": 2, "chance": 0.7}]},
+			{"do": "办，照收税", "gain": {"silver": 8, "town": -1}},
+			{"do": "怕出乱子，不办", "gain": {"town": -3}}]},
+	"landcount": {"post": "fin", "title": "要不要重新量地", "why": "册子上的田，和地里的田，早就对不上了。",
+		"ways": [
+			{"do": "全量一遍", "gain": {"silver": -10, "court": -3}, "then": [{"event": "landfound", "after": 3, "chance": 0.8}]},
+			{"do": "只量大户", "gain": {"luck": [0.6, {"silver": 16}, {"court": -5}]}},
+			{"do": "照旧册子", "gain": {}, "then": [{"event": "landgap", "after": 5, "chance": 0.4}]}]},
+	"lottery": {"post": "fin", "title": "有人献上彩票", "why": "一文一张，头彩十两，他说稳赚不赔。", "more": ["poor"],
+		"ways": [
+			{"do": "官府来办", "gain": {"silver": 16, "all": -1}, "then": [{"event": "lotterybust", "after": 3, "chance": 0.6}]},
+			{"do": "许他办，抽成", "gain": {"silver": 7}, "then": [{"event": "lotteryrun", "after": 2, "chance": 0.5}]},
+			{"do": "禁了", "gain": {"fame": 2}}]},
+	"foreigncoin": {"post": "fin", "about": "nation", "title": "满街都是{国}的钱", "why": "铺子更愿意收他们的，说成色足。", "more": ["dear"], "with": ["trade"],
+		"ways": [
+			{"do": "加重我们的成色", "gain": {"silver": -12, "price": -4, "fame": 2}},
+			{"do": "不许用外国钱", "gain": {"rel": -6, "all": -2}},
+			{"do": "由他们用", "gain": {"rel": 4, "last": {"for": 3, "name": "外钱通行", "gain": {"silver": -3, "all": 1}}}}]},
+	"shopstrike": {"post": "fin", "title": "铺子关了门", "why": "进货的钱一天一个价，掌柜们索性上了门板。", "need": ["dear"],
+		"ways": [
+			{"do": "开国库平价卖", "gain": {"silver": -10, "grain": -8, "price": -5}},
+			{"do": "逼他们开门", "gain": {"all": -2, "luck": [0.5, {"price": -3}, {"all": -2}]}},
+			{"do": "等它自己缓", "gain": {"all": -3}}]},
+	"caravanlost": {"post": "fin", "about": "town", "title": "商队在{镇}外叫人劫了", "why": "十二辆车剩了三辆，商会要官府给个说法。",
+		"ways": [
+			{"do": "赔一半", "gain": {"silver": -8, "fame": 3}},
+			{"do": "出兵护路", "gain": {"silver": -5, "last": {"for": 3, "name": "商路太平", "gain": {"silver": 4}}}},
+			{"do": "各安天命", "gain": {"fame": -3, "last": {"for": 2, "name": "商人绕道", "gain": {"silver": -4}}}}]},
+	"silverseam": {"post": "fin", "about": "town", "title": "{镇}挖出了银苗", "why": "一镐下去，石缝里白花花一线。", "at": ["hill"],
+		"ways": [
+			{"do": "官府自己开", "gain": {"silver": -12, "last": {"for": 5, "name": "{镇}银坑", "gain": {"silver": 6}}}, "then": [{"event": "seamfall", "after": 4, "chance": 0.6}]},
+			{"do": "包给商人", "gain": {"silver": 14, "town": -2}},
+			{"do": "封了，免得毁田", "gain": {"town": 7}}]},
+	"moneylender": {"post": "fin", "title": "大商号放贷给农户", "why": "春借一斗，秋还两斗，已经借出去半个县。", "more": ["low", "hungry"],
+		"ways": [
+			{"do": "官府低息借", "gain": {"silver": -12, "all": 3}, "then": [{"event": "loanback", "after": 3, "chance": 0.8}]},
+			{"do": "定个最高利", "gain": {"all": 1, "court": -1}},
+			{"do": "不管", "gain": {"silver": 5}, "then": [{"event": "debtslaves", "after": 3, "chance": 0.8}]}]},
+	"bumper": {"post": "fin", "title": "粮价跌到了底", "why": "年成太好，挑来的粮没人要，农人坐在担子上发愁。", "need": ["plenty"],
+		"ways": [
+			{"do": "按平价收", "gain": {"silver": -12, "grain": 26, "all": 2}},
+			{"do": "趁低多收", "gain": {"silver": -8, "grain": 24, "all": -2}},
+			{"do": "运去别国卖", "gain": {"grain": -14, "silver": 14}}]},
+	"goldteeth": {"post": "fin", "title": "老财主要捐一大笔", "why": "他只要一样：孙子的名字写进官册。", "more": ["poor"],
+		"ways": [
+			{"do": "收钱，写上", "gain": {"silver": 20, "court": -4, "fame": -2}, "then": [{"event": "boughtpost", "after": 3, "chance": 0.7}]},
+			{"do": "收钱，立块碑", "gain": {"luck": [0.5, {"silver": 14}, {}]}},
+			{"do": "回绝", "gain": {"fame": 3}}]},
+	"saltprice": {"post": "fin", "title": "盐价翻了一倍", "why": "包税的盐商说运费涨了，淡食的人家越来越多。", "follow": true,
+		"ways": [
+			{"do": "收回来自己卖", "gain": {"silver": -12, "all": 3}},
+			{"do": "压他降价", "gain": {"luck": [0.5, {"all": 3}, {"last": {"for": 3, "name": "盐商断货", "gain": {"all": -1}}}]}},
+			{"do": "合同没到期", "gain": {"silver": 6, "all": -4}}]},
+	"saltgift": {"post": "fin", "title": "盐商修的路通了", "why": "碑上刻着他的名字，也刻着官府的。", "follow": true,
+		"ways": [
+			{"do": "请他再修一段", "gain": {"last": {"for": 3, "name": "盐路", "gain": {"silver": 4}}, "court": -1}},
+			{"do": "谢过", "gain": {"fame": 2}}]},
+	"fakeboss": {"post": "fin", "title": "造假的头子露面了", "why": "原来是铸钱局出来的老师傅，手艺比官炉还好。", "follow": true,
+		"ways": [
+			{"do": "招他回来管炉", "gain": {"last": {"for": 4, "name": "好成色", "gain": {"silver": 4}}, "fame": -2}},
+			{"do": "判了", "gain": {"fame": 2, "all": 1}},
+			{"do": "问出他的买主", "gain": {"luck": [0.5, {"silver": 18}, {"court": -4}]}}]},
+	"hoardback": {"post": "fin", "title": "粮商不来了", "why": "上回强买之后，外地的粮船都绕着走。", "follow": true,
+		"ways": [
+			{"do": "登门赔礼", "gain": {"silver": -6, "fame": 2}},
+			{"do": "自己派船去运", "gain": {"silver": -10, "grain": 16}},
+			{"do": "不来就不来", "gain": {"last": {"for": 3, "name": "粮船绕道", "gain": {"grain": -4}}}}]},
+	"arrearsback": {"post": "fin", "about": "town", "title": "{镇}把欠的税送来了", "why": "镇长说，那年一笔勾销，全镇都记着，今年收成好。", "follow": true,
+		"ways": [
+			{"do": "收下", "gain": {"silver": 18, "mayor": 5}},
+			{"do": "只收一半", "gain": {"silver": 9, "town": 8}},
+			{"do": "留给他们修学堂", "gain": {"town": 10, "lore": 4, "mayor": 8}}]},
+	"taxflee": {"post": "fin", "about": "town", "title": "{镇}空了几条街", "why": "追税的人走后，几十户连夜搬走了，门上还贴着封条。", "follow": true,
+		"ways": [
+			{"do": "贴告示请回来，免一年", "gain": {"silver": -8, "folk": 6, "town": 6}},
+			{"do": "房子充公", "gain": {"silver": 10, "folk": -10}},
+			{"do": "邻里连坐", "gain": {"silver": 6, "town": -12, "folk": -6}}]},
+	"wreckbox": {"post": "fin", "about": "town", "title": "{镇}的船家捞上一只铁箱", "why": "锁锈死了，他说摇着有声响，问官府要不要。", "follow": true,
+		"ways": [
+			{"do": "当众撬开", "gain": {"luck": [0.5, {"silver": 26}, {"lore": 5}]}},
+			{"do": "按斤买下", "gain": {"silver": -3, "iron": 8}},
+			{"do": "归他", "gain": {"town": 5}}]},
+	"fairfame": {"post": "fin", "about": "town", "title": "{镇}的集办出了名", "why": "邻国的货郎也来问，下回是哪天。", "follow": true,
+		"ways": [
+			{"do": "一年一回", "gain": {"last": {"for": 5, "name": "{镇}大集", "gain": {"silver": 4}}}},
+			{"do": "搬到都城来办", "gain": {"silver": 10, "town": -6}},
+			{"do": "见好就收", "gain": {"town": 3}}]},
+	"landfound": {"post": "fin", "title": "地量完了", "why": "多出来的田有一成，全在几家大户名下。", "follow": true,
+		"ways": [
+			{"do": "补税", "gain": {"silver": 22, "court": -6}},
+			{"do": "从今年算起", "gain": {"last": {"for": 4, "name": "新田册", "gain": {"silver": 5}}, "court": -2}},
+			{"do": "分给没地的人", "gain": {"all": 4, "court": -8}}]},
+	"landgap": {"post": "fin", "title": "交税的田越来越少", "why": "大户说地淹了、荒了，一问三不知。", "follow": true,
+		"ways": [
+			{"do": "这回非量不可", "gain": {"silver": -8, "last": {"for": 4, "name": "新田册", "gain": {"silver": 4}}, "court": -4}},
+			{"do": "再等等", "gain": {"last": {"for": 3, "name": "田册对不上", "gain": {"silver": -3}}}}]},
+	"lotterybust": {"post": "fin", "title": "头彩开不出来", "why": "卖得太多，中的人堵在门口，库里的银子不够兑。", "follow": true,
+		"ways": [
+			{"do": "足额兑", "gain": {"silver": -24, "fame": 3}},
+			{"do": "打折兑", "gain": {"silver": -12, "all": -2}},
+			{"do": "说作废", "gain": {"all": -4, "fame": -5}}]},
+	"lotteryrun": {"post": "fin", "title": "办彩票的人跑了", "why": "一起不见的还有三千张票钱。", "follow": true,
+		"ways": [
+			{"do": "官府替他兑", "gain": {"silver": -12, "all": 2}},
+			{"do": "通缉", "gain": {"luck": [0.4, {"silver": 14}, {"all": -2}]}},
+			{"do": "谁叫你们贪心", "gain": {"all": -3}}]},
+	"seamfall": {"post": "fin", "about": "town", "title": "{镇}的银坑塌了", "why": "底下还有人在敲石头，一声比一声慢。", "follow": true,
+		"ways": [
+			{"do": "全力挖人", "gain": {"silver": -12, "town": 9}},
+			{"do": "封坑，发抚恤", "gain": {"silver": -8, "town": -3}},
+			{"do": "换个口子接着采", "gain": {"silver": 14, "town": -14, "fame": -4}}]},
+	"loanback": {"post": "fin", "title": "借出去的银子回来了", "why": "秋后还账的人排了一条街，几乎没有赖的。", "follow": true,
+		"ways": [
+			{"do": "接着办", "gain": {"silver": 8, "last": {"for": 4, "name": "官家小贷", "gain": {"silver": 2, "all": 1}}}},
+			{"do": "连本带利收回", "gain": {"silver": 18}},
+			{"do": "免掉最穷的几家", "gain": {"silver": 10, "all": 2}}]},
+	"debtslaves": {"post": "fin", "title": "还不上债的人", "why": "借了大商号钱的农户，把地和自己都抵了出去。", "follow": true,
+		"ways": [
+			{"do": "替他们赎身", "gain": {"silver": -16, "all": 4}},
+			{"do": "烧掉借据", "gain": {"all": 3, "court": -5, "fame": 2}, "then": [{"event": "shoprevenge", "after": 2, "chance": 0.7}]},
+			{"do": "欠债还钱", "gain": {"silver": 6, "all": -4}}]},
+	"shoprevenge": {"post": "fin", "title": "大商号联手收了摊", "why": "他们说，今天烧别人的借据，明天就烧我们的。", "follow": true,
+		"ways": [
+			{"do": "许诺不再有下回", "gain": {"fame": -2, "silver": 6}},
+			{"do": "扶几家小铺子起来", "gain": {"silver": -10, "last": {"for": 3, "name": "小铺子兴旺", "gain": {"silver": 4}}}},
+			{"do": "硬扛", "gain": {"last": {"for": 3, "name": "市面萧条", "gain": {"silver": -5}}}}]},
+	"boughtpost": {"post": "fin", "title": "财主的孙子上任了", "why": "他不会看账，会看人，已经收了两家的礼。", "follow": true,
+		"ways": [
+			{"do": "请他走，退一半钱", "gain": {"silver": -10, "court": 4}},
+			{"do": "再收一笔，换个闲差", "gain": {"silver": 10, "fame": -3}},
+			{"do": "由他", "gain": {"last": {"for": 3, "name": "买来的官", "gain": {"all": -1}}}}]},
+	"artisan": {"post": "work", "title": "工匠要加钱", "why": "几个大师傅放下了家伙，等你一句话。", "need": ["jobs"],
+		"ways": [
+			{"do": "加", "gain": {"job": -1, "purse": -6}},
+			{"do": "照旧", "gain": {"job": 1}},
+			{"do": "请他们喝顿酒", "gain": {"luck": [0.5, {}, {"job": 1}], "purse": -2}}]},
+	"bridge": {"about": "town", "post": "work", "title": "{镇}的桥塌了", "why": "赶集的人绕了二十里路。",
+		"ways": [
+			{"do": "马上修", "gain": {"purse": -5, "town": 7}},
+			{"do": "叫镇上自己修", "gain": {"mayor": -3, "town": -3}, "then": [{"event": "bridgeagain", "after": 2, "chance": 0.6}]},
+			{"do": "改成渡口，收钱", "gain": {"silver": 5, "town": -4}}]},
+	"grave": {"about": "town", "post": "work", "title": "{镇}挖出一座古墓", "why": "工地停了，镇上的人围着看。",
+		"ways": [
+			{"do": "东西送国库", "gain": {"silver": 9, "town": -6}, "then": [{"event": "gravekin", "after": 2, "chance": 0.7}]},
+			{"do": "交给学馆", "gain": {"lore": 7}},
+			{"do": "原样封好", "gain": {"fame": 2, "town": 7}, "then": [{"event": "gravefair", "after": 4, "chance": 0.5}]}]},
+	"refugee": {"about": "town", "post": "work", "title": "流民到了{镇}", "why": "三十来口人，拖儿带女，问能不能留下。", "more": ["war"],
+		"ways": [
+			{"do": "收下，给粮", "gain": {"fame": 3, "folk": 14, "grain": -8}, "then": [{"event": "newfield", "after": 4, "chance": 0.8}]},
+			{"do": "编进工地", "gain": {"folk": 6, "job": -1, "town": -3}},
+			{"do": "送他们走", "gain": {"fame": -4}, "then": [{"event": "refugeepush", "after": 1, "chance": 1, "to": "near"}]}]},
+	"timber": {"post": "work", "title": "来了一批好木料", "why": "木商急着脱手，价钱压得很低。", "need": ["jobs"],
+		"ways": [
+			{"do": "买下赶工", "gain": {"job": -1, "purse": -7}},
+			{"do": "换成铁", "gain": {"iron": 12, "purse": -6}},
+			{"do": "不缺", "gain": {}}]},
+	"firetown": {"post": "work", "about": "town", "title": "{镇}走了水", "why": "一条街都是木房，风又大，火从这头跳到那头。", "more": ["summer"],
+		"ways": [
+			{"do": "拆房断火", "gain": {"purse": -5, "folk": -3, "town": 3}},
+			{"do": "全去救火", "gain": {"purse": -3, "luck": [0.6, {"town": 8}, {"ruin": 1, "town": -5}]}},
+			{"do": "先抢粮仓", "gain": {"grain": 6, "folk": -8, "town": -6}, "then": [{"event": "fireangry", "after": 2, "chance": 0.7}]}]},
+	"wellbad": {"post": "work", "about": "town", "title": "{镇}的井水变了味", "why": "喝了的人闹肚子，都说是上头的作坊倒了东西。",
+		"ways": [
+			{"do": "另打一口深井", "gain": {"purse": -7, "town": 6}},
+			{"do": "叫作坊搬走", "gain": {"job": 1, "town": 5}},
+			{"do": "先封井，挑水喝", "gain": {"town": -3}, "then": [{"event": "wellsick", "after": 2, "chance": 0.7}]}]},
+	"shrineroad": {"post": "work", "about": "town", "title": "修路撞上祠堂", "why": "{镇}的人守在祠堂门口，说要拆先拆他们。", "need": ["jobs"],
+		"ways": [
+			{"do": "绕开走", "gain": {"purse": -7, "town": 5, "job": 1}},
+			{"do": "给钱搬", "gain": {"purse": -9, "luck": [0.7, {"job": -1}, {"town": -5}]}},
+			{"do": "连夜拆", "gain": {"job": -1, "town": -12}, "then": [{"event": "shrineghost", "after": 2, "chance": 0.7}]}]},
+	"wheel": {"post": "work", "title": "木匠献上新水车", "why": "他花了十年，就想找条河试试。",
+		"ways": [
+			{"do": "给他一条河", "gain": {"purse": -8}, "then": [{"event": "wheelwork", "after": 3, "chance": 0.65}]},
+			{"do": "画下来存进学馆", "gain": {"lore": 6}},
+			{"do": "叫他先修门窗", "gain": {}}]},
+	"badbrick": {"post": "work", "title": "砖里掺了沙", "why": "一脚踩下去就碎，窑主说是柴不好。", "need": ["jobs"],
+		"ways": [
+			{"do": "退货，换一家", "gain": {"purse": -5, "job": 1, "fame": 1}},
+			{"do": "压价照用", "gain": {"purse": 7}, "then": [{"event": "wallfall", "after": 3, "chance": 0.8}]},
+			{"do": "罚他白烧一窑", "gain": {"luck": [0.6, {"job": -1}, {"job": 1}]}}]},
+	"bareforest": {"post": "work", "about": "town", "title": "{镇}的山砍秃了", "why": "盖房、烧窑、炼铁，都从这片山上取木头。", "at": ["hill", "valley"],
+		"ways": [
+			{"do": "封山种树", "gain": {"purse": -6, "iron": -4}, "then": [{"event": "newforest", "after": 5, "chance": 0.7}]},
+			{"do": "接着砍", "gain": {"iron": 10, "purse": 5}, "then": [{"event": "mudslide", "after": 3, "chance": 0.75}]},
+			{"do": "去别处买木头", "gain": {"silver": -8}}]},
+	"crowded": {"post": "work", "about": "town", "title": "{镇}住不下了", "why": "一间屋睡三代人，城墙根下搭满了棚子。", "more": ["high"],
+		"ways": [
+			{"do": "往外扩一圈", "gain": {"purse": -10, "folk": 14, "town": 5}},
+			{"do": "让新来的去别镇", "gain": {"folk": -6, "town": 2, "all": 1}},
+			{"do": "棚子也算房", "gain": {"folk": 8, "town": -4}, "then": [{"event": "shantyfire", "after": 3, "chance": 0.6}]}]},
+	"canalquarrel": {"post": "work", "about": "town", "title": "渠该往哪边拐", "why": "{镇}上村说往东，下村说往西，图纸改了七遍。",
+		"ways": [
+			{"do": "照工匠说的定", "gain": {"purse": -4, "town": 4}},
+			{"do": "两边都通，多花钱", "gain": {"purse": -10, "last": {"for": 4, "name": "两头通的渠", "gain": {"grain": 5}}}},
+			{"do": "谁出钱往谁那边", "gain": {"purse": 6, "town": -6}}]},
+	"strikework": {"post": "work", "title": "工地上没人了", "why": "农忙一到，人都回家割麦去了。", "need": ["jobs"], "more": ["autumn"],
+		"ways": [
+			{"do": "停工十天", "gain": {"job": 1, "grain": 8, "all": 1}},
+			{"do": "加钱留人", "gain": {"purse": -7}},
+			{"do": "不许走", "gain": {"job": -1, "all": -3}}]},
+	"grownup": {"post": "work", "title": "那年的孩子长大了", "why": "当初添丁的人家，如今一家出来两个壮劳力。", "follow": true,
+		"ways": [
+			{"do": "分地给他们", "gain": {"last": {"for": 4, "name": "新开的地", "gain": {"grain": 5}}}},
+			{"do": "招进工地", "gain": {"job": -2}},
+			{"do": "招进军中", "gain": {"men": 14}}]},
+	"refugeepush": {"post": "work", "about": "town", "title": "一群流民叫人赶了过来", "why": "{镇}外坐满了人，说是上一处不收，只好往这边走。", "follow": true,
+		"ways": [
+			{"do": "收下", "gain": {"grain": -9, "folk": 14, "fame": 3}, "then": [{"event": "newfield", "after": 4, "chance": 0.8}]},
+			{"do": "给口粮，请他们再走", "gain": {"grain": -5}},
+			{"do": "设卡拦住", "gain": {"fame": -4, "town": -3}}]},
+	"newfield": {"post": "work", "about": "town", "title": "流民开出了一片田", "why": "当年收下的那些人，把{镇}外的荒坡开成了梯田。", "follow": true,
+		"ways": [
+			{"do": "田归他们，照章纳粮", "gain": {"last": {"for": 5, "name": "新梯田", "gain": {"grain": 5}}, "town": 4}},
+			{"do": "收归官田", "gain": {"grain": 16, "town": -9}},
+			{"do": "再划一片给他们", "gain": {"purse": -6, "folk": 10, "last": {"for": 3, "name": "新梯田", "gain": {"grain": 4}}}}]},
+	"gravekin": {"post": "work", "about": "town", "title": "古墓的后人找来了", "why": "他拿着族谱，要{镇}的官府把东西还给他。", "follow": true,
+		"ways": [
+			{"do": "还他", "gain": {"silver": -9, "fame": 4}},
+			{"do": "给一笔钱了事", "gain": {"silver": -5}},
+			{"do": "说族谱是假的", "gain": {"luck": [0.5, {}, {"fame": -5}]}}]},
+	"gravefair": {"post": "work", "about": "town", "title": "{镇}的古墓引来了人", "why": "读书人来凭吊，卖茶的跟着来，墓前成了一条街。", "follow": true,
+		"ways": [
+			{"do": "修条好路", "gain": {"purse": -5, "last": {"for": 4, "name": "访古的人", "gain": {"silver": 4}}}},
+			{"do": "收门票", "gain": {"silver": 10, "town": -3}},
+			{"do": "随它去", "gain": {"town": 4}}]},
+	"bridgeagain": {"post": "work", "about": "town", "title": "{镇}自己修的桥又塌了", "why": "这回桥上有人。", "follow": true,
+		"ways": [
+			{"do": "官府重修，抚恤", "gain": {"purse": -10, "town": 6}},
+			{"do": "追究镇上", "gain": {"mayor": -10, "town": -4}},
+			{"do": "立块牌子：小心过桥", "gain": {"town": -8, "fame": -2}}]},
+	"fireangry": {"post": "work", "about": "town", "title": "{镇}的人在问那场火", "why": "他们说，官府救粮不救人。", "follow": true,
+		"ways": [
+			{"do": "开仓，一家一袋", "gain": {"grain": -12, "town": 9}},
+			{"do": "盖一条砖房街", "gain": {"purse": -9, "town": 8, "folk": 6}},
+			{"do": "粮也是命", "gain": {"town": -6}}]},
+	"wellsick": {"post": "work", "about": "town", "title": "{镇}一条街都病了", "why": "挑来的水也不干净，郎中说再拖要出人命。", "follow": true,
+		"ways": [
+			{"do": "马上打井，请郎中", "gain": {"purse": -10, "town": 6}},
+			{"do": "让他们搬去别处", "gain": {"folk": -8, "town": -2}},
+			{"do": "说是吃坏了肚子", "gain": {"folk": -12, "town": -8}}]},
+	"shrineghost": {"post": "work", "about": "town", "title": "新路没人肯走", "why": "拆了祠堂以后，{镇}的人宁可绕十里，也不走那条路。", "follow": true,
+		"ways": [
+			{"do": "路边重修祠堂", "gain": {"purse": -8, "town": 10}},
+			{"do": "请人做场法事", "gain": {"purse": -4, "luck": [0.5, {"town": 7}, {}]}},
+			{"do": "慢慢会忘的", "gain": {"last": {"for": 3, "name": "{镇}的怨气", "gain": {"town": -2}}}}]},
+	"wheelwork": {"post": "work", "title": "新水车转起来了", "why": "一架顶三架，河两岸的人都来看。", "follow": true,
+		"ways": [
+			{"do": "各镇都装", "gain": {"purse": -10, "last": {"for": 5, "name": "新水车", "gain": {"grain": 6}}}},
+			{"do": "卖图纸给各国", "gain": {"silver": 18, "fame": 2}},
+			{"do": "只许我们用", "gain": {"last": {"for": 4, "name": "新水车", "gain": {"grain": 4}}, "fame": -2}}]},
+	"wallfall": {"post": "work", "about": "town", "title": "{镇}的墙塌了一段", "why": "夜里一声响，断口里全是沙。经手的批条还在。", "follow": true,
+		"ways": [
+			{"do": "认了，重砌", "gain": {"purse": -12, "town": 4, "fame": 1}},
+			{"do": "抓窑主顶罪", "gain": {"town": -4, "silver": 6}},
+			{"do": "说是雨泡的", "gain": {"luck": [0.4, {}, {"town": -8, "fame": -4}]}}]},
+	"newforest": {"post": "work", "about": "town", "title": "种下的树成了林", "why": "{镇}的山又绿了，鸟也回来了。", "follow": true,
+		"ways": [
+			{"do": "轮着砍", "gain": {"last": {"for": 5, "name": "轮伐的林子", "gain": {"iron": 4}}}},
+			{"do": "留给镇上乘凉", "gain": {"town": 9, "fame": 2}}]},
+	"mudslide": {"post": "work", "about": "town", "title": "{镇}后山滑了坡", "why": "没了树，一场雨就把半面山冲进了村子。", "follow": true,
+		"ways": [
+			{"do": "救人，迁村", "gain": {"purse": -9, "folk": -4, "town": 5}},
+			{"do": "筑挡土墙", "gain": {"purse": -12, "town": 7}},
+			{"do": "天灾，没办法", "gain": {"folk": -12, "town": -9}}]},
+	"shantyfire": {"post": "work", "about": "town", "title": "{镇}的棚户区着了火", "why": "一盏油灯，烧掉半面城墙根。", "follow": true,
+		"ways": [
+			{"do": "盖成砖房还给他们", "gain": {"purse": -12, "town": 10}},
+			{"do": "清出来做市集", "gain": {"silver": 10, "folk": -10, "town": -7}},
+			{"do": "发点米", "gain": {"grain": -6, "town": -2}}]},
+	"border": {"about": "nation", "post": "war", "title": "{国}的人越了界", "why": "十几个人，牵着牲口，说是走错了路。", "with": ["near"],
+		"ways": [
+			{"do": "赶回去", "gain": {"all": 1, "rel": -4}},
+			{"do": "扣下，要赎金", "gain": {"rel": -13, "silver": 9}},
+			{"do": "放行，送碗水", "gain": {"rel": 5}}]},
+	"brawl": {"post": "war", "title": "两个百夫长动了刀子", "why": "一个是老兵，一个是新提拔的。", "need": ["army"], "more": ["tired"],
+		"ways": [
+			{"do": "都降职", "gain": {"drill": -0.2, "fame": 2}},
+			{"do": "护着老兵", "gain": {"drill": 0.2, "men": -4}, "then": [{"event": "mutinytalk", "after": 3, "chance": 0.6}]},
+			{"do": "叫他们比武，赢的留下", "gain": {"luck": [0.6, {"drill": 0.35}, {"men": -5}]}}]},
+	"coats": {"post": "war", "title": "天冷了，兵没有冬衣", "why": "营里烧着湿柴，夜里咳嗽声一片。", "need": ["army", "winter"],
+		"ways": [
+			{"do": "置办冬衣", "gain": {"drill": 0.2, "purse": -7}},
+			{"do": "向百姓借", "gain": {"all": -3}},
+			{"do": "熬一熬", "gain": {"men": -6}, "then": [{"event": "fever", "after": 1, "chance": 0.6}]}]},
+	"horses": {"post": "war", "title": "有人来卖马", "why": "膘肥体壮，价钱也不便宜。", "need": ["army"], "more": ["war"],
+		"ways": [
+			{"do": "买下，练骑射", "gain": {"drill": 0.4, "purse": -8}},
+			{"do": "只买几匹驮粮", "gain": {"grain": 5, "purse": -3}},
+			{"do": "不买", "gain": {}}]},
+	"outlaws": {"about": "town", "post": "war", "title": "{镇}外的山里聚了一伙逃兵", "why": "他们缺粮，也缺个去处。", "need": ["army"],
+		"ways": [
+			{"do": "招进来", "gain": {"men": 14, "purse": -6}, "then": [{"event": "outlawhero", "after": 3, "chance": 0.7}]},
+			{"do": "带兵去剿", "gain": {"luck": [0.6, {"drill": 0.3, "town": 8}, {"men": -7, "town": -4}]}},
+			{"do": "封山，等他们散", "gain": {"town": -5}, "then": [{"event": "outlawpush", "after": 2, "chance": 0.7, "to": "near"}]}]},
+	"veterans": {"post": "war", "title": "老兵没处去", "why": "打了十年仗，回家一看，地早归了别人。", "need": ["army"],
+		"ways": [
+			{"do": "分官田给他们", "gain": {"purse": -8, "all": 1, "drill": -0.1}, "then": [{"event": "vetvillage", "after": 4, "chance": 0.7}]},
+			{"do": "留在营里当教头", "gain": {"purse": -5, "drill": 0.4}},
+			{"do": "各回各家", "gain": {"all": -1}, "then": [{"event": "vetbegging", "after": 3, "chance": 0.6}]}]},
+	"defector": {"post": "war", "about": "nation", "title": "{国}的一位将领来投", "why": "带着二百骑，说是跟上头结了仇。", "need": ["army"], "more": ["war"],
+		"ways": [
+			{"do": "收下，给他兵带", "gain": {"men": 16, "rel": -10}, "then": [{"event": "defectortest", "after": 3, "chance": 0.8}]},
+			{"do": "只要人，不给兵权", "gain": {"men": 8, "rel": -6, "drill": 0.2}},
+			{"do": "绑了送回去", "gain": {"rel": 14, "fame": -4}}]},
+	"powder": {"post": "war", "title": "火药铺要不要开在城里", "why": "匠人说近了好取用，街坊说近了睡不着。", "need": ["army", "late"],
+		"ways": [
+			{"do": "开在城外", "gain": {"purse": -6, "drill": 0.2}},
+			{"do": "就开在城里", "gain": {"iron": 8, "drill": 0.2}, "then": [{"event": "powderblast", "after": 3, "chance": 0.5}]},
+			{"do": "不要这东西", "gain": {"all": 1}}]},
+	"paychest": {"post": "war", "title": "饷箱少了一层", "why": "面上是银，底下是石头，押运的人都说不知道。", "need": ["army"],
+		"ways": [
+			{"do": "军中自己垫上", "gain": {"purse": -9, "drill": 0.2}},
+			{"do": "照实告诉弟兄们", "gain": {"men": -6, "court": -2, "fame": 2}},
+			{"do": "每人少发一点", "gain": {"men": -3}, "then": [{"event": "mutinytalk", "after": 2, "chance": 0.8}]}]},
+	"fortsupply": {"post": "war", "about": "town", "title": "边堡断了粮", "why": "{镇}外的堡里只剩三天的米，路叫雪封了。", "need": ["army"], "more": ["winter"],
+		"ways": [
+			{"do": "派人背过去", "gain": {"purse": -6, "men": -3, "town": 5}},
+			{"do": "准他们撤回来", "gain": {"town": -6, "fame": -2}},
+			{"do": "就近向百姓借", "gain": {"town": -7, "grain": 4}}]},
+	"hunter": {"post": "war", "about": "nation", "title": "猎户献了一条近路", "why": "他说翻过那道岭，一天就到{国}的地界。", "with": ["near"],
+		"ways": [
+			{"do": "重赏，画下来", "gain": {"purse": -5, "map": 4}},
+			{"do": "堵上，别叫他们先用", "gain": {"purse": -3, "all": 1}},
+			{"do": "派几个人走走看", "gain": {"luck": [0.6, {"map": 5}, {"men": -4, "rel": -5}]}}]},
+	"warsong": {"post": "war", "title": "营里在唱一首歌", "why": "词是新编的，唱的是家里的麦子没人收。", "need": ["army", "tired"],
+		"ways": [
+			{"do": "放一批人回去收麦", "gain": {"men": -8, "grain": 10, "tired": -3}},
+			{"do": "一起唱，加顿肉", "gain": {"purse": -6, "tired": -2}},
+			{"do": "谁唱打谁", "gain": {"tired": 2, "court": -2}, "then": [{"event": "mutinytalk", "after": 2, "chance": 0.7}]}]},
+	"prisoners": {"post": "war", "about": "nation", "title": "抓来的俘虏怎么办", "why": "三十几个{国}的兵，蹲在营门外，最小的才十五。", "need": ["army"], "with": ["war"],
+		"ways": [
+			{"do": "放回去", "gain": {"rel": 8, "fame": 3}, "then": [{"event": "prisonerword", "after": 2, "chance": 0.7}]},
+			{"do": "编进工地", "gain": {"job": -1, "rel": -5}},
+			{"do": "要赎金", "gain": {"silver": 16, "rel": -4}}]},
+	"smuggle": {"post": "war", "title": "兵车里夹着布匹", "why": "运粮的军车替商人带货，一趟能赚半年的饷。", "need": ["army"],
+		"ways": [
+			{"do": "全部充公", "gain": {"silver": 10, "men": -3}},
+			{"do": "睁一只眼", "gain": {"drill": -0.2, "last": {"for": 3, "name": "兵车带货", "gain": {"men": 2}}}, "then": [{"event": "smugglebig", "after": 3, "chance": 0.8}]},
+			{"do": "干脆准了，军中抽成", "gain": {"purse": 10, "fame": -3}}]},
+	"boyrecruit": {"post": "war", "about": "town", "title": "少年要从军", "why": "{镇}来了一群半大小子，个头还没枪高，说什么也不走。", "more": ["high", "war"],
+		"ways": [
+			{"do": "收下，先学喂马", "gain": {"purse": -4, "men": 8}},
+			{"do": "送去念书", "gain": {"lore": 5, "town": 4}},
+			{"do": "哄他们回家", "gain": {"town": 3}}]},
+	"outlawhero": {"post": "war", "about": "town", "title": "招来的逃兵", "why": "{镇}来报，当年山里那伙人出了件事。", "follow": true,
+		"ways": [
+			{"do": "去看看", "gain": {"luck": [0.65, {"town": 9, "drill": 0.3}, {"men": -10, "town": -8}]}},
+			{"do": "先把他们拆散", "gain": {"men": -4, "town": 2}}]},
+	"outlawpush": {"post": "war", "about": "town", "title": "一伙逃兵翻山过来", "why": "他们说那边封了山，活不下去，才到{镇}来找口饭。", "follow": true,
+		"ways": [
+			{"do": "招安", "gain": {"purse": -7, "men": 12}},
+			{"do": "赶出去", "gain": {"men": -4, "town": 5}},
+			{"do": "给粮，让他们守山口", "gain": {"grain": -8, "last": {"for": 4, "name": "守山口的人", "gain": {"town": 2}}}}]},
+	"mutinytalk": {"post": "war", "title": "营里有人串联", "why": "几个队正夜里碰头，说再不给个说法，就不出操。", "follow": true,
+		"ways": [
+			{"do": "当面听他们说", "gain": {"purse": -6, "court": 2, "tired": -2}},
+			{"do": "拿下领头的", "gain": {"men": -8, "drill": -0.2, "court": -3}},
+			{"do": "装不知道", "gain": {"luck": [0.4, {}, {"men": -14, "shake": 2}]}}]},
+	"fever": {"post": "war", "title": "营里病倒一片", "why": "湿柴熏着，薄衣裹着，一天抬出去好几个。", "follow": true,
+		"ways": [
+			{"do": "征郎中，换厚被", "gain": {"purse": -9, "tired": -2}},
+			{"do": "分散到各镇养病", "gain": {"all": -1, "men": -4}},
+			{"do": "硬熬", "gain": {"men": -14}}]},
+	"vetvillage": {"post": "war", "title": "老兵村成了气候", "why": "他们种地也排队，闲时还教村里的后生使枪。", "follow": true,
+		"ways": [
+			{"do": "设个武学", "gain": {"purse": -6, "last": {"for": 4, "name": "老兵教武", "gain": {"men": 3}}}},
+			{"do": "让他们守粮道", "gain": {"all": 2, "grain": 8}},
+			{"do": "由他们过日子", "gain": {"all": 2}}]},
+	"vetbegging": {"post": "war", "title": "老兵在街上讨饭", "why": "他胸口还挂着当年的牌子，过路的孩子问他那是什么。", "follow": true,
+		"ways": [
+			{"do": "接回来养着", "gain": {"purse": -8, "all": 2}},
+			{"do": "把他们请出城", "gain": {"all": -3, "fame": -4}},
+			{"do": "叫各镇认领", "gain": {"all": -1, "court": -1}}]},
+	"defectortest": {"post": "war", "about": "nation", "title": "那位降将的旧主来了信", "why": "{国}许他重金，信落到了我们手里。", "follow": true,
+		"ways": [
+			{"do": "当他的面烧掉", "gain": {"luck": [0.75, {"drill": 0.5, "court": 3}, {"men": -16}]}},
+			{"do": "收了他的兵权", "gain": {"men": -5, "drill": -0.1}},
+			{"do": "让他写封假回信", "gain": {"luck": [0.5, {"cause": 5}, {"rel": -12}]}}]},
+	"powderblast": {"post": "war", "title": "火药铺炸了", "why": "半条街的窗户没了，地上一个大坑。", "follow": true,
+		"ways": [
+			{"do": "赔，搬出城", "gain": {"purse": -10, "all": -1}},
+			{"do": "赔一半，照开", "gain": {"purse": -5, "all": -3, "drill": 0.2}},
+			{"do": "说是天雷", "gain": {"all": -4}}]},
+	"prisonerword": {"post": "war", "about": "nation", "title": "放回去的俘虏带了话", "why": "他说{国}营里都知道，这边不杀降。", "follow": true,
+		"ways": [
+			{"do": "多放些话过去", "gain": {"last": {"for": 3, "name": "不杀降的名声", "gain": {"fame": 1}}, "rel": 5}},
+			{"do": "问他们的布防", "gain": {"luck": [0.5, {"map": 5}, {"rel": -5}]}}]},
+	"smugglebig": {"post": "war", "title": "兵车里翻出了禁货", "why": "这回夹的是铁，收货的是别国的人。", "follow": true,
+		"ways": [
+			{"do": "严办到底", "gain": {"court": -3, "fame": 3, "men": -5}},
+			{"do": "罚钱了事", "gain": {"silver": 14, "fame": -3}},
+			{"do": "压下来", "gain": {"iron": -12, "court": 2}}]},
+	"chart": {"post": "learn", "title": "有人卖旧地图", "why": "纸都脆了，墨迹还看得清。", "need": ["unknown"],
+		"ways": [
+			{"do": "买下", "gain": {"map": 6, "purse": -5}},
+			{"do": "抄一份就好", "gain": {"map": 2, "purse": -2}},
+			{"do": "不买", "gain": {}}]},
+	"exam": {"post": "learn", "title": "学生们想考一场", "why": "考得好的，想在官府里谋个差事。",
+		"ways": [
+			{"do": "办得隆重些", "gain": {"all": 1, "hire": 80, "purse": -9}, "then": [{"event": "examstar", "after": 4, "chance": 0.6}]},
+			{"do": "简单考一考", "gain": {"hire": 55, "purse": -3}},
+			{"do": "今年不办", "gain": {"all": -1, "lore": 2}, "then": [{"event": "examanger", "after": 2, "chance": 0.5}]}]},
+	"omenstar": {"post": "learn", "title": "夜里有扫帚星", "why": "街上人心惶惶，都等着官府说句话。", "more": ["low"],
+		"ways": [
+			{"do": "贴告示讲明白", "gain": {"luck": [0.6, {"all": 2, "lore": 3}, {"all": -3}]}},
+			{"do": "办一场祭礼", "gain": {"all": 2, "purse": -5}},
+			{"do": "不吭声", "gain": {"all": -3}}]},
+	"pupil": {"about": "nation", "post": "learn", "title": "有学生想去{国}游学", "why": "他说那边有我们没有的手艺。", "with": ["ahead"],
+		"ways": [
+			{"do": "出钱送他去", "gain": {"luck": [0.5, {"hint": 1}, {"lore": 3}], "purse": -6}, "then": [{"event": "pupilback", "after": 4, "chance": 0.8}]},
+			{"do": "准，自己筹钱", "gain": {"luck": [0.25, {"hint": 1}, {}]}, "then": [{"event": "pupilback", "after": 4, "chance": 0.4}]},
+			{"do": "留在学馆教书", "gain": {"lore": 3}}]},
+	"satire": {"post": "learn", "title": "有人写书骂官府", "why": "写得不错，学馆里人手一本。", "more": ["low"],
+		"ways": [
+			{"do": "禁了", "gain": {"all": -2, "fame": -2, "lore": -4}, "then": [{"event": "bannedbook", "after": 2, "chance": 0.8}]},
+			{"do": "由他印", "gain": {"all": -1, "fame": 2, "lore": 4}, "then": [{"event": "bookfame", "after": 3, "chance": 0.6}]},
+			{"do": "请来辩一场", "gain": {"lore": 6, "purse": -4}}]},
+	"medicwoman": {"post": "learn", "about": "town", "title": "女郎中要开学堂", "why": "她在{镇}治好了半条街，如今想收徒弟，可有人说不像话。",
+		"ways": [
+			{"do": "给她一处院子", "gain": {"purse": -7, "town": 4}, "then": [{"event": "medicstreet", "after": 4, "chance": 0.8}]},
+			{"do": "让她在家里教", "gain": {"lore": 3}, "then": [{"event": "medicstreet", "after": 5, "chance": 0.4}]},
+			{"do": "听那些人的", "gain": {"town": -3}}]},
+	"almanac": {"post": "learn", "title": "书坊要印历书", "why": "他们自己算了一本，和官历差了两天。",
+		"ways": [
+			{"do": "比一比，谁准用谁的", "gain": {"luck": [0.5, {"lore": 10}, {"fame": -3, "lore": 4}]}},
+			{"do": "许他们印，抽成", "gain": {"silver": 7}},
+			{"do": "只许用官历", "gain": {"all": -1, "lore": -3}}]},
+	"foreignbook": {"post": "learn", "about": "nation", "title": "{国}来的书有忌讳", "why": "里头把我们写成了蛮子，可算学那几章是真好。", "with": ["peace"],
+		"ways": [
+			{"do": "撕掉那几页再印", "gain": {"lore": 7, "rel": -3}},
+			{"do": "原样印", "gain": {"lore": 9, "all": -2}},
+			{"do": "不收", "gain": {"rel": -5}}]},
+	"stargazer": {"post": "learn", "title": "要不要造观星台", "why": "先生们说，看准了星，就算得准雨。",
+		"ways": [
+			{"do": "造", "gain": {"purse": -9}, "then": [{"event": "rainright", "after": 4, "chance": 0.75}]},
+			{"do": "借城楼用用", "gain": {"purse": -2, "lore": 3}},
+			{"do": "看天能当饭吃？", "gain": {"lore": -3}}]},
+	"oldstone": {"post": "learn", "about": "town", "title": "{镇}出土一块古碑", "why": "上面的字没人认得，像是记着一条旧河道。",
+		"ways": [
+			{"do": "请人慢慢认", "gain": {"purse": -5, "luck": [0.6, {"map": 6}, {"lore": 5}]}},
+			{"do": "拓下来，各处问", "gain": {"lore": 4, "fame": 1}},
+			{"do": "垫了桥脚", "gain": {"town": 2}}]},
+	"girls": {"post": "learn", "title": "有个女孩子来报名", "why": "她把束脩放在桌上，说自己认得三百个字。",
+		"ways": [
+			{"do": "收", "gain": {"lore": 5, "all": -1}, "then": [{"event": "girlsmany", "after": 3, "chance": 0.8}]},
+			{"do": "另开一间", "gain": {"purse": -7, "lore": 7}},
+			{"do": "请她回去", "gain": {"lore": -2}}]},
+	"burntlab": {"post": "learn", "title": "学馆烧了一间屋", "why": "有个先生想把水烧成力气，结果把房顶掀了。",
+		"ways": [
+			{"do": "给他换间石屋", "gain": {"purse": -8}, "then": [{"event": "steamtoy", "after": 4, "chance": 0.6}]},
+			{"do": "罚他抄书", "gain": {"lore": 2}},
+			{"do": "赶出去", "gain": {"lore": -4}, "then": [{"event": "inventorgone", "after": 3, "chance": 0.6}]}]},
+	"mathduel": {"post": "learn", "about": "nation", "title": "{国}下了战书", "why": "说是算学擂台，三题定输赢，输的关门一年。", "with": ["peace"],
+		"ways": [
+			{"do": "应战", "gain": {"luck": [0.5, {"fame": 7, "lore": 5}, {"fame": -5}]}},
+			{"do": "改成一起解", "gain": {"rel": 8, "lore": 5}},
+			{"do": "不理", "gain": {"fame": -2}}]},
+	"tongues": {"post": "learn", "title": "各镇说话听不懂", "why": "公文念下去，山里和海边的人听出两个意思。", "need": ["big"],
+		"ways": [
+			{"do": "编一本通用的字书", "gain": {"purse": -7, "last": {"for": 4, "name": "同一种话", "gain": {"all": 1}}}},
+			{"do": "各镇派个会说的", "gain": {"silver": -5, "all": 1}},
+			{"do": "听不懂就多念几遍", "gain": {"all": -1}}]},
+	"prophet": {"post": "learn", "title": "有人说三年后要大乱", "why": "他在城门口算命，前两件都叫他说中了。", "more": ["low"],
+		"ways": [
+			{"do": "请来问问凭什么", "gain": {"luck": [0.5, {"lore": 7}, {"all": -2}]}},
+			{"do": "请他只说好话", "gain": {"purse": -4, "all": 2}, "then": [{"event": "prophettwo", "after": 3, "chance": 0.6}]},
+			{"do": "不许他开口", "gain": {"all": -2}}]},
+	"bannedbook": {"post": "learn", "title": "禁书越禁越贵", "why": "一本手抄的能换半袋米，学馆里人人会背。", "follow": true,
+		"ways": [
+			{"do": "放开，由他们看", "gain": {"lore": 6, "all": 2, "fame": 2}},
+			{"do": "挨户搜", "gain": {"all": -4, "lore": -5}},
+			{"do": "请人写一本驳它", "gain": {"purse": -5, "luck": [0.5, {"lore": 7}, {"fame": -2}]}}]},
+	"bookfame": {"post": "learn", "title": "骂官府的书传到了外头", "why": "别国的人说，能让人这么写书的地方，差不了。", "follow": true,
+		"ways": [
+			{"do": "请他接着写", "gain": {"fame": 5, "lore": 4}},
+			{"do": "送他一笔润笔", "gain": {"purse": -4, "last": {"for": 3, "name": "来访的读书人", "gain": {"lore": 3}}}}]},
+	"pupilback": {"post": "learn", "about": "nation", "title": "去{国}的学生回来了", "why": "背着两箱笔记，口音都变了。", "follow": true,
+		"ways": [
+			{"do": "让他开课", "gain": {"hint": 1}},
+			{"do": "荐他做官", "gain": {"hire": 85}},
+			{"do": "请他两边走动", "gain": {"rel": 10, "lore": 5}}]},
+	"examstar": {"post": "learn", "title": "那年的头名做出了成绩", "why": "他管的那个镇，路不拾遗，别的镇长坐不住了。", "follow": true,
+		"ways": [
+			{"do": "年年都考", "gain": {"purse": -6, "last": {"for": 4, "name": "考出来的官", "gain": {"court": 1}}}},
+			{"do": "调进都城", "gain": {"hire": 90, "court": -2}}]},
+	"examanger": {"post": "learn", "title": "没考成的学生在闹", "why": "他们把学馆的门刷成了白的，说要讨个前程。", "follow": true,
+		"ways": [
+			{"do": "补考一场", "gain": {"purse": -7, "hire": 70}},
+			{"do": "记过", "gain": {"lore": -5, "all": -1}}]},
+	"medicstreet": {"post": "learn", "about": "town", "title": "{镇}的女郎中教出了徒弟", "why": "时疫过境，独独这一镇没死几个人。", "follow": true,
+		"ways": [
+			{"do": "各镇都设一处", "gain": {"purse": -9, "last": {"for": 5, "name": "女医馆", "gain": {"all": 1}}}},
+			{"do": "赐块匾", "gain": {"town": 7, "fame": 2}},
+			{"do": "请进都城", "gain": {"lore": 8, "town": -4}}]},
+	"rainright": {"post": "learn", "title": "观星台算准了雨", "why": "早报了十天，各镇抢在雨前收了麦。", "follow": true,
+		"ways": [
+			{"do": "每月发雨报", "gain": {"last": {"for": 5, "name": "雨报", "gain": {"grain": 5}}}},
+			{"do": "把算法写成书", "gain": {"lore": 12, "fame": 3}}]},
+	"girlsmany": {"post": "learn", "title": "来报名的女孩子排到了门外", "why": "先生们分成两派，一派要扩馆，一派要辞馆。", "follow": true,
+		"ways": [
+			{"do": "扩馆", "gain": {"purse": -8, "last": {"for": 4, "name": "男女同学", "gain": {"lore": 3}}}},
+			{"do": "两边劝和", "gain": {"lore": 4}},
+			{"do": "到此为止", "gain": {"all": -2, "lore": -3}}]},
+	"steamtoy": {"post": "learn", "title": "那壶水真的推动了轮子", "why": "一个小铜炉，拉着一块砖在桌上跑。满屋子人没说话。", "follow": true,
+		"ways": [
+			{"do": "接着试", "gain": {"purse": -9, "hint": 1}},
+			{"do": "拿去矿上抽水", "gain": {"iron": 16, "purse": -4}},
+			{"do": "收起来，吓人", "gain": {"lore": 4}}]},
+	"inventorgone": {"post": "learn", "title": "赶走的先生在别处出了名", "why": "他在外头造出了东西，提起我们就摇头。", "follow": true,
+		"ways": [
+			{"do": "写信请他回来", "gain": {"purse": -6, "luck": [0.4, {"hint": 1}, {"fame": -1}]}},
+			{"do": "算了", "gain": {"fame": -3}}]},
+	"prophettwo": {"post": "learn", "title": "算命先生改了口", "why": "收了钱以后他说天下太平，信的人反而少了，开始信更怪的。", "follow": true,
+		"ways": [
+			{"do": "办一场辩会", "gain": {"purse": -5, "lore": 7, "all": 1}},
+			{"do": "请他走", "gain": {"all": -2}}]},
+	"nightbook": {"post": "watch", "title": "库吏半夜来敲门", "why": "他抱着一本旧账，说不敢放在家里。",
+		"ways": [
+			{"do": "收下，替他保密", "gain": {"lore": 4}, "then": [{"event": "nightthief", "after": 2, "chance": 0.7}]},
+			{"do": "当众打开", "gain": {"all": 2, "fame": -3}},
+			{"do": "打发他走", "gain": {}, "then": [{"event": "nightlost", "after": 3, "chance": 0.6}]}]},
+	"pears": {"post": "watch", "title": "有人送来一筐梨", "why": "梨底下压着 8 银，没留名字。",
+		"ways": [
+			{"do": "交国库", "gain": {"silver": 8}, "then": [{"event": "pearsagain", "after": 3, "chance": 0.5}]},
+			{"do": "挂在衙门口，写明来历", "gain": {"all": 1, "fame": 3}},
+			{"do": "分给守门的人", "gain": {"all": 1}, "then": [{"event": "pearstrap", "after": 3, "chance": 0.6}]}]},
+	"petition": {"about": "town", "post": "watch", "title": "{镇}的人递了状子", "why": "说镇长收税时多收了一成，自家留下了。", "more": ["low"],
+		"ways": [
+			{"do": "替他们说话", "gain": {"mayor": -9, "town": 8}},
+			{"do": "叫镇长自己来说清", "gain": {"mayor": -3, "town": 2}},
+			{"do": "压下来", "gain": {"mayor": 9, "town": -6}, "then": [{"event": "petitionroad", "after": 2, "chance": 0.7}]}]},
+	"quarrel": {"about": "town", "post": "watch", "title": "两个书吏互相告状", "why": "一个说{镇}的册子改过，一个说是他自己改的。",
+		"ways": [
+			{"do": "两本都封存，重抄一遍", "gain": {"fame": 1, "town": 5}},
+			{"do": "信第一个", "gain": {"luck": [0.5, {"town": 9}, {"town": -6}]}},
+			{"do": "各打五板子", "gain": {"all": 1, "town": -3}, "then": [{"event": "clerkquit", "after": 3, "chance": 0.4}]}]},
+	"sealfake": {"post": "watch", "title": "有人私刻官印", "why": "一张盖了假印的批条混进了公文堆，差一点就照办了。",
+		"ways": [
+			{"do": "全城查刻字铺", "gain": {"silver": -6, "court": 3}},
+			{"do": "换一枚新印", "gain": {"silver": -4}, "then": [{"event": "oldseal", "after": 3, "chance": 0.6}]},
+			{"do": "悄悄压下，免得丢脸", "gain": {"fame": 1}, "then": [{"event": "sealagain", "after": 2, "chance": 0.8}]}]},
+	"clerkhouse": {"post": "watch", "title": "书吏盖了新宅", "why": "三进的院子，他一年的俸禄还不够铺地砖。",
+		"ways": [
+			{"do": "查他的来路", "gain": {"luck": [0.5, {"silver": 12, "fame": 2}, {"court": -3}]}},
+			{"do": "叫他自己说清", "gain": {"court": 1}, "then": [{"event": "clerkrepent", "after": 2, "chance": 0.5}]},
+			{"do": "当没看见", "gain": {"court": 2}, "then": [{"event": "emptystore", "after": 3, "chance": 0.8}]}]},
+	"jailfull": {"post": "watch", "title": "牢里关满了", "why": "一间屋挤了二十个，大半是欠债和偷粮的。", "more": ["hungry", "low"],
+		"ways": [
+			{"do": "轻的放了", "gain": {"all": 2}, "then": [{"event": "jailbird", "after": 3, "chance": 0.7}]},
+			{"do": "照旧关着", "gain": {"grain": -6}},
+			{"do": "押去修路", "gain": {"job": -1, "fame": -2}}]},
+	"witness": {"post": "watch", "about": "town", "title": "证人不见了", "why": "{镇}的一桩案子明天就要问话，带话的人昨夜出了城。",
+		"ways": [
+			{"do": "派人去追", "gain": {"silver": -4, "luck": [0.6, {"town": 8}, {"town": -3}]}},
+			{"do": "照手上的凭据判", "gain": {"luck": [0.5, {"town": 5}, {"town": -7, "mayor": -4}]}},
+			{"do": "先搁着", "gain": {"town": -3}, "then": [{"event": "witnessback", "after": 3, "chance": 0.6}]}]},
+	"examcheat": {"post": "watch", "title": "考卷叫人买通了", "why": "三份文章一个字不差，考官说自己没看出来。",
+		"ways": [
+			{"do": "作废，重考", "gain": {"silver": -6, "fame": 3}},
+			{"do": "只罚那三个", "gain": {"all": -1}},
+			{"do": "换掉考官", "gain": {"court": -3, "lore": 4}}]},
+	"feast": {"post": "watch", "about": "town", "title": "{镇}镇长请你吃饭", "why": "席上没谈公事，临走时他往车里放了个匣子。",
+		"ways": [
+			{"do": "匣子退回去", "gain": {"mayor": -6, "town": 3}},
+			{"do": "上交国库", "gain": {"silver": 7, "mayor": -9}},
+			{"do": "留下，下回再说", "gain": {"mayor": 10}, "then": [{"event": "feastdebt", "after": 3, "chance": 0.8}]}]},
+	"spyclerk": {"post": "watch", "about": "nation", "title": "抄文书的是外国人", "why": "他在衙门抄了两年文书，口音像是{国}的。", "more": ["cold"], "with": ["peace"],
+		"ways": [
+			{"do": "抓起来", "gain": {"rel": -8, "court": 2}},
+			{"do": "喂他假消息", "gain": {"luck": [0.6, {"cause": 4}, {"rel": -10}]}},
+			{"do": "送回去，卖个人情", "gain": {"rel": 9}}]},
+	"scales": {"post": "watch", "title": "衙门的秤不准", "why": "交粮的人自己带了一杆秤，一比，差了半斤。",
+		"ways": [
+			{"do": "全换官秤", "gain": {"silver": -6, "all": 2}},
+			{"do": "只换粮仓那几杆", "gain": {"silver": -2}, "then": [{"event": "scalesagain", "after": 3, "chance": 0.5}]},
+			{"do": "说是他的秤坏了", "gain": {"all": -2, "grain": 4}}]},
+	"oldcase": {"post": "watch", "about": "town", "title": "十年前的旧案", "why": "{镇}一个老妇人年年来喊冤，今年是叫人抬来的。",
+		"ways": [
+			{"do": "重审", "gain": {"silver": -3, "luck": [0.6, {"town": 9, "fame": 3}, {"court": -3}]}},
+			{"do": "给她一笔养老银", "gain": {"silver": -5, "town": 4}},
+			{"do": "劝她回去", "gain": {"town": -5}}]},
+	"oldseal": {"post": "watch", "title": "旧印还在外面用", "why": "作废的那枚印，盖出了一张领粮的条子。", "follow": true,
+		"ways": [
+			{"do": "认账，再不许有下回", "gain": {"grain": -8, "fame": 2}},
+			{"do": "不认，把人扣下", "gain": {"all": -1, "silver": 5}}]},
+	"sealagain": {"post": "watch", "title": "假印又出现了", "why": "这回盖的是免税文书，已经卖出去几十张。", "follow": true,
+		"ways": [
+			{"do": "公开说明，全部作废", "gain": {"all": -2, "fame": -2, "silver": 8}},
+			{"do": "都认下来", "gain": {"silver": -14, "all": 2}},
+			{"do": "只抓卖的人", "gain": {"luck": [0.5, {"silver": 10}, {"fame": -4}]}}]},
+	"clerkrepent": {"post": "watch", "title": "那个书吏来交账", "why": "他说夜里睡不着，把一箱银子抬到了你面前。", "follow": true,
+		"ways": [
+			{"do": "收了，饶他一回", "gain": {"silver": 14, "court": 2}},
+			{"do": "收了，照办不误", "gain": {"silver": 14, "fame": 3, "court": -3}}]},
+	"emptystore": {"post": "watch", "title": "库房叫人搬空一角", "why": "管钥匙的正是盖新宅的那位，人已经不在城里。", "follow": true,
+		"ways": [
+			{"do": "悬赏捉拿", "gain": {"silver": -10, "luck": [0.5, {"silver": 18}, {}]}},
+			{"do": "自己认个失察", "gain": {"silver": -8, "fame": 2, "court": -2}},
+			{"do": "报成鼠咬霉烂", "gain": {"court": -2, "all": -2}}]},
+	"jailbird": {"post": "watch", "about": "town", "title": "放出去的人有了下落", "why": "{镇}来信，说去年放走的那批人里，有人做了件大事。", "follow": true,
+		"ways": [
+			{"do": "听听是什么事", "gain": {"luck": [0.6, {"town": 8, "fame": 3}, {"town": -9}]}},
+			{"do": "别管了", "gain": {}}]},
+	"witnessback": {"post": "watch", "about": "town", "title": "证人自己回来了", "why": "他说那天是有人给了钱叫他走，现在{镇}的人都等着看。", "follow": true,
+		"ways": [
+			{"do": "开堂重问", "gain": {"town": 8, "fame": 2, "mayor": -5}},
+			{"do": "保他平安，不再问", "gain": {"town": 2}}]},
+	"feastdebt": {"post": "watch", "about": "town", "title": "{镇}镇长来讨人情", "why": "他只求一件小事：有份状子，别往上递。", "follow": true,
+		"ways": [
+			{"do": "替他压下", "gain": {"mayor": 8, "town": -8}},
+			{"do": "照递不误", "gain": {"mayor": -12, "town": 7}},
+			{"do": "把匣子还他", "gain": {"silver": -6, "mayor": -3, "fame": 2}}]},
+	"scalesagain": {"post": "watch", "title": "换了秤，没换人", "why": "粮仓的秤是准的，别处还是老样子，乡下人编了歌来唱。", "follow": true,
+		"ways": [
+			{"do": "这回全换", "gain": {"silver": -8, "all": 2}},
+			{"do": "禁了那首歌", "gain": {"all": -3}}]},
+	"pearsagain": {"post": "watch", "title": "送梨的人又来了", "why": "这回筐更沉，还附了一张字条，求你高抬贵手。", "follow": true,
+		"ways": [
+			{"do": "照样交国库", "gain": {"silver": 10}},
+			{"do": "顺着字条查", "gain": {"luck": [0.6, {"silver": 16, "fame": 3}, {"court": -4}]}}]},
+	"pearstrap": {"post": "watch", "title": "守门的人叫人拿住了", "why": "有人告他收了梨，他一口咬定是你给的。", "follow": true,
+		"ways": [
+			{"do": "说明白，替他担着", "gain": {"fame": -2, "court": 4}},
+			{"do": "撇清，由他去", "gain": {"court": -5}},
+			{"do": "把当天的人都叫来对质", "gain": {"silver": -3, "fame": 2}}]},
+	"nightthief": {"post": "watch", "title": "有人来偷那本旧账", "why": "撬了你的窗，账本少了几页，正是最厚的那几页。", "follow": true,
+		"ways": [
+			{"do": "照剩下的查", "gain": {"luck": [0.5, {"silver": 18, "court": -2}, {"court": -4}]}},
+			{"do": "把剩下的烧了", "gain": {"court": 3}},
+			{"do": "放出风去，说另有抄本", "gain": {"luck": [0.6, {"silver": 10, "fame": 2}, {"fame": -3}]}}]},
+	"nightlost": {"post": "watch", "title": "库吏投了河", "why": "人救上来了，账本没了。街上说，他早就来敲过门。", "follow": true,
+		"ways": [
+			{"do": "去看他，替他撑腰", "gain": {"silver": -5, "fame": 2, "all": 1}},
+			{"do": "说没有这回事", "gain": {"fame": -5}}]},
+	"petitionroad": {"post": "watch", "about": "town", "title": "{镇}的人跪在路口", "why": "压下来的那张状子，他们抄了几十份，见人就递。", "follow": true,
+		"ways": [
+			{"do": "当街接下", "gain": {"town": 10, "mayor": -8, "fame": 2}},
+			{"do": "派人劝散", "gain": {"town": -6, "silver": -3}},
+			{"do": "抓领头的", "gain": {"town": -13, "fame": -4}}]},
+	"clerkquit": {"post": "watch", "title": "两个书吏都走了", "why": "挨了板子以后，一个病倒，一个去了别处，册子没人接手。", "follow": true,
+		"ways": [
+			{"do": "请他们回来", "gain": {"silver": -6, "court": 2}},
+			{"do": "招新的", "gain": {"hire": 60, "silver": -3}},
+			{"do": "凑合着", "gain": {"court": -2, "lore": -4}}]}
+},
+
+"sagas": {
+	"border": {
+		"a": {"about": "nation", "post": "war", "title": "界碑叫人挪了", "why": "{国}的猎户说那片林子从来是他们的。",
+			"ways": [
+				{"do": "把碑挪回来", "gain": {"purse": -3, "rel": -6}, "go": "b"},
+				{"do": "派人一起重新量", "gain": {"rel": 6}, "go": "c"},
+				{"do": "扣下几个人", "gain": {"cause": 4, "fame": -3, "rel": -10}, "go": "b"}]},
+		"b": {"about": "nation", "post": "head", "title": "{国}的边将放了狠话", "why": "两边哨卡隔着一条沟对骂，有人扔了火把。",
+			"ways": [
+				{"do": "递一封措辞硬的信", "gain": {"cause": 5, "rel": -8}, "go": "d"},
+				{"do": "送酒肉过去", "gain": {"rel": 9, "silver": -8}, "go": "c"},
+				{"do": "当没听见", "gain": {"all": -1, "fame": -4}}]},
+		"c": {"about": "nation", "post": "fin", "title": "边上想开个集市", "why": "{国}的商人愿意出一半的钱。",
+			"ways": [
+				{"do": "合办", "gain": {"luck": [0.7, {"silver": 24}, {}], "rel": 10, "silver": -10, "last": {"for": 4, "name": "边市", "gain": {"silver": 4}}}},
+				{"do": "只许我们的人摆摊", "gain": {"rel": -6, "silver": 8}},
+				{"do": "算了，怕混进探子", "gain": {"rel": -3}}]},
+		"d": {"about": "nation", "post": "war", "title": "夜里起了一场冲突", "why": "死了两个哨兵，{国}说是我们先动的手。",
+			"ways": [
+				{"do": "厚葬，练兵备着", "gain": {"all": 1, "drill": 1, "purse": -8}},
+				{"do": "要他们赔", "gain": {"cause": 6, "fame": 2, "rel": -10}},
+				{"do": "两边各撤五里", "gain": {"fame": -2, "rel": 8}}]}},
+	"coin": {
+		"a": {"post": "fin", "title": "市面上的钱不够用", "why": "铺子开始收旧钱、收布，还有人收白条。",
+			"ways": [
+				{"do": "从库里放一批银", "gain": {"all": 2, "silver": -16}, "go": "b"},
+				{"do": "准大商号发票子", "gain": {"silver": 8}, "go": "c"},
+				{"do": "由它去", "gain": {"all": -1}, "go": "c"}]},
+		"b": {"post": "work", "title": "铸钱的炉子不够", "why": "匠人说再添两座，就能把旧铁也用上。",
+			"ways": [
+				{"do": "添炉", "gain": {"iron": -8, "purse": -8, "silver": 22}},
+				{"do": "雇外头的匠人", "gain": {"lore": 6, "silver": -6, "last": {"for": 3, "name": "新铸钱", "gain": {"silver": 3}}}},
+				{"do": "慢慢来", "gain": {}}]},
+		"c": {"post": "head", "title": "有一家商号兑不出钱", "why": "几百人围着柜台，掌柜从后门跑了。",
+			"ways": [
+				{"do": "国库替他兑", "gain": {"all": 3, "fame": 4, "silver": -24}},
+				{"do": "抄了他的家，按成数还", "gain": {"all": -1, "silver": 10}},
+				{"do": "谁家的债谁认", "gain": {"all": -3, "fame": -3}}]}},
+	"drought": {
+		"a": {"about": "town", "post": "work", "title": "{镇}两个月没下雨", "why": "井见了底，地裂得能插进手指。",
+			"ways": [
+				{"do": "征人挖深井", "gain": {"purse": -8, "town": 5}, "go": "b"},
+				{"do": "先从国仓拨粮", "gain": {"grain": -16, "town": 8}, "go": "b"},
+				{"do": "办祈雨的祭礼", "gain": {"luck": [0.35, {"town": 10}, {"town": -6}], "purse": -3}, "go": "c"}]},
+		"b": {"about": "town", "post": "fin", "title": "逃荒的人进了城", "why": "{镇}周边几百人堵在粮店门口，有人在囤货。",
+			"ways": [
+				{"do": "限价，封了囤货的仓", "gain": {"all": -1, "grain": 12, "silver": -6}, "go": "d"},
+				{"do": "开粥棚", "gain": {"all": 2, "grain": -14}, "go": "d"},
+				{"do": "随市价去", "gain": {"silver": 12, "town": -9}, "go": "c"}]},
+		"c": {"about": "town", "post": "war", "title": "{镇}有人抢了粮车", "why": "押车的兵挨了打，带头的是当地人。",
+			"ways": [
+				{"do": "抓带头的", "gain": {"fame": -2, "purse": -4, "town": -6}},
+				{"do": "粮分给他们，人不追究", "gain": {"grain": -12, "town": 9}},
+				{"do": "请镇长出面讲和", "gain": {"luck": [0.6, {"town": 6}, {"town": -7}], "mayor": 6}}]},
+		"d": {"about": "town", "post": "work", "title": "雨终于来了", "why": "{镇}的人想趁这股劲把水利修起来。",
+			"ways": [
+				{"do": "出钱修", "gain": {"folk": 8, "purse": -12, "town": 8, "last": {"for": 4, "name": "新水利", "gain": {"grain": 4}}}},
+				{"do": "让他们自己修", "gain": {"town": 3}},
+				{"do": "把人招来做工程", "gain": {"job": -1, "town": -3}}]}},
+	"exile": {
+		"a": {"about": "nation", "post": "head", "title": "{国}的流亡贵族来投", "why": "他说只要肯帮他回去，要什么给什么。",
+			"ways": [
+				{"do": "收留他", "gain": {"rel": -8, "silver": -8}, "go": "b"},
+				{"do": "交还给他们", "gain": {"fame": -5, "rel": 14}},
+				{"do": "给点盘缠送走", "gain": {"fame": 2, "purse": -3}}]},
+		"b": {"about": "nation", "post": "learn", "title": "他带来一箱文书", "why": "里头有{国}的库房账，也有几封真假难辨的信。",
+			"ways": [
+				{"do": "抄录下来", "gain": {"lore": 8, "rel": -5}, "go": "c"},
+				{"do": "照信去联络旧部", "gain": {"luck": [0.5, {"cause": 6, "rel": -6}, {"fame": -3, "rel": -14}], "purse": -8}, "go": "c"},
+				{"do": "原箱封好还回去", "gain": {"rel": 10}}]},
+		"c": {"about": "nation", "post": "war", "title": "他要借兵", "why": "一百人就够，他说{国}的边镇会开门。",
+			"ways": [
+				{"do": "借给他", "gain": {"luck": [0.4, {"cause": 6, "silver": 36}, {"fame": -4, "rel": -16}], "men": -14}},
+				{"do": "只给旧兵器", "gain": {"cause": 4, "iron": -12, "rel": -8}},
+				{"do": "不借，养着他", "gain": {"fame": 3, "silver": -10}}]}},
+	"flood": {
+		"a": {"about": "town", "post": "work", "title": "上游的水涨得凶", "why": "{镇}的老人说，这样的水三十年没见过。",
+			"ways": [
+				{"do": "连夜加堤", "gain": {"purse": -10, "town": 4}, "go": "b"},
+				{"do": "把低处的人撤走", "gain": {"folk": -4, "grain": -10}, "go": "b"},
+				{"do": "先看看再说", "gain": {"luck": [0.4, {}, {"folk": -12, "town": -8}]}, "go": "c"}]},
+		"b": {"about": "town", "post": "war", "title": "堤上缺人", "why": "{镇}的壮丁三天没合眼，请军中搭把手。",
+			"ways": [
+				{"do": "把兵派上去", "gain": {"men": -6, "town": 10}, "go": "d"},
+				{"do": "给钱雇人", "gain": {"purse": -9, "town": 5}, "go": "d"},
+				{"do": "兵要守边", "gain": {"town": -6}, "go": "c"}]},
+		"c": {"about": "town", "post": "head", "title": "{镇}泡在水里", "why": "屋顶上还有人在等船。",
+			"ways": [
+				{"do": "国库全力救", "gain": {"grain": -10, "silver": -18, "town": 12}},
+				{"do": "请各镇接济", "gain": {"all": -2, "town": 8}},
+				{"do": "迁走一部分人", "gain": {"folk": -14, "silver": -6, "town": 4}}]},
+		"d": {"about": "town", "post": "learn", "title": "水退以后", "why": "{镇}的先生画了一张河道图，想年年量水位。",
+			"ways": [
+				{"do": "拨钱给他", "gain": {"lore": 10, "purse": -6, "last": {"for": 4, "name": "年年量水", "gain": {"grain": 3}}}},
+				{"do": "刻成碑立在河边", "gain": {"fame": 2, "purse": -3, "town": 6}},
+				{"do": "图留下，人回去教书", "gain": {"lore": 4}}]}},
+	"plague": {
+		"a": {"about": "town", "post": "learn", "title": "{镇}起了时疫", "why": "一条街上倒了十几个，郎中不敢进门。",
+			"ways": [
+				{"do": "封街，挨户送药", "gain": {"purse": -9, "town": -3}, "go": "b"},
+				{"do": "悬赏求方子", "gain": {"luck": [0.5, {"lore": 8}, {"folk": -8}], "purse": -5}, "go": "b"},
+				{"do": "先瞒着，免得人心慌", "gain": {"all": 1, "folk": -8}, "go": "c"}]},
+		"b": {"about": "nation", "post": "head", "title": "{国}关了边界", "why": "他们怕病传过去，商队全堵在路上。",
+			"ways": [
+				{"do": "派使者把实情说清", "gain": {"purse": -4, "rel": 8}, "go": "d"},
+				{"do": "照样关回去", "gain": {"rel": -10, "silver": -8}, "go": "d"},
+				{"do": "请他们的郎中来", "gain": {"lore": 5, "rel": 10, "silver": -10}}]},
+		"c": {"about": "town", "post": "head", "title": "瞒不住了", "why": "棺材一车车出城，满城都在问官府知道多久了。",
+			"ways": [
+				{"do": "认错，开仓放药", "gain": {"all": 3, "fame": -2, "silver": -16}},
+				{"do": "推给镇上", "gain": {"all": -2, "town": -8}},
+				{"do": "免一季的捐", "gain": {"all": 4, "silver": -20}}]},
+		"d": {"post": "learn", "title": "病退了", "why": "郎中们想把这回的方子编成一本书。",
+			"ways": [
+				{"do": "刻版印行", "gain": {"fame": 4, "lore": 12, "purse": -6}},
+				{"do": "卖给各国", "gain": {"fame": -3, "silver": 14}},
+				{"do": "存进学馆", "gain": {"lore": 8, "last": {"for": 3, "name": "防疫的规矩", "gain": {"all": 1}}}}]}},
+	"sect": {
+		"a": {"about": "town", "post": "learn", "title": "{镇}来了个讲道的", "why": "说得不坏，听的人把学馆的院子都挤满了。",
+			"ways": [
+				{"do": "请他去学馆讲", "gain": {"lore": 5, "town": 5}, "go": "b"},
+				{"do": "派人盯着", "gain": {"purse": -4}, "go": "c"},
+				{"do": "赶出去", "gain": {"fame": -2, "town": -7}, "go": "c"}]},
+		"b": {"about": "town", "post": "fin", "title": "信众开始自己收捐", "why": "{镇}的人交了那边的，就不肯交官府的。",
+			"ways": [
+				{"do": "分他们一成，记在账上", "gain": {"silver": -6, "town": 6}, "go": "d"},
+				{"do": "一文也不许收", "gain": {"silver": 10, "town": -9}, "go": "c"},
+				{"do": "让他们出钱修桥", "gain": {"job": -1, "silver": -3}, "go": "d"}]},
+		"c": {"about": "town", "post": "war", "title": "{镇}有人夜里聚会", "why": "来报信的说，他们在磨刀。",
+			"ways": [
+				{"do": "围起来搜", "gain": {"luck": [0.5, {"all": 1, "iron": 12}, {"town": -12}], "purse": -6}},
+				{"do": "请他们的头领来谈", "gain": {"fame": 3, "silver": -8, "town": 5}},
+				{"do": "发一道禁令", "gain": {"all": -1, "town": -5}}]},
+		"d": {"about": "town", "post": "head", "title": "他们想要一块地盖庙", "why": "说盖好了保佑{镇}，也保佑官府。",
+			"ways": [
+				{"do": "准了", "gain": {"silver": -8, "town": 9}},
+				{"do": "准，可得办学堂", "gain": {"lore": 9, "silver": -10, "town": 3, "last": {"for": 4, "name": "庙里的学堂", "gain": {"lore": 3}}}},
+				{"do": "不准", "gain": {"fame": 2, "town": -8}}]}},
+	"civil": {
+		"a": {"post": "head", "about": "nation", "title": "{国}分成了两半", "why": "老元首的两个儿子各占一半都城，都派人来认亲。",
+			"ways": [
+				{"do": "认大的", "gain": {"rel": 6, "cause": 3}, "go": "b"},
+				{"do": "认小的", "gain": {"rel": -8, "luck": [0.5, {"cause": 6}, {}]}, "go": "b"},
+				{"do": "两边都不认", "gain": {"fame": 2}, "go": "c"}]},
+		"b": {"post": "war", "about": "nation", "title": "他来借兵", "why": "你认下的那位说，只差最后一口气，就能坐稳{国}。",
+			"ways": [
+				{"do": "借兵", "gain": {"men": -12, "luck": [0.55, {"silver": 30, "rel": 14}, {"rel": -16, "fame": -3}]}},
+				{"do": "只送粮草", "gain": {"grain": -14, "rel": 7}, "go": "d"},
+				{"do": "到此为止", "gain": {"rel": -6, "fame": -2}}]},
+		"c": {"post": "work", "about": "nation", "title": "逃难的人涌过来", "why": "{国}的城外打了三天，一路都是推车的人。",
+			"ways": [
+				{"do": "开边收人", "gain": {"grain": -14, "fame": 6, "all": -1}, "go": "d"},
+				{"do": "只收工匠", "gain": {"job": -2, "fame": -3}},
+				{"do": "关上边门", "gain": {"fame": -5, "rel": -6}}]},
+		"d": {"post": "fin", "about": "nation", "title": "仗打完了，要重修", "why": "{国}一片瓦砾，砖、铁、粮，什么都缺。",
+			"ways": [
+				{"do": "平价卖给他们", "gain": {"silver": 14, "iron": -8, "rel": 10}},
+				{"do": "抬价", "gain": {"silver": 28, "iron": -8, "rel": -12}},
+				{"do": "借钱给他们修", "gain": {"silver": -16, "rel": 12, "last": {"for": 4, "name": "{国}还的钱", "gain": {"silver": 6}}}}]}},
+	"bigfire": {
+		"a": {"post": "work", "title": "都城走了水", "why": "夜里起的火，烧到天亮，粮市一带全没了。",
+			"ways": [
+				{"do": "开仓搭棚", "gain": {"grain": -14, "all": 3}, "go": "b"},
+				{"do": "先清出大路", "gain": {"purse": -8}, "go": "b"},
+				{"do": "先查是谁放的", "gain": {"court": -3, "all": -2}, "go": "c"}]},
+		"b": {"post": "head", "title": "怎么重修", "why": "有人画了一张新图：宽街、砖墙、有水渠，可要搬走几百家。",
+			"ways": [
+				{"do": "照新图来", "gain": {"silver": -18, "all": -2, "last": {"for": 5, "name": "新都城", "gain": {"silver": 5}}}, "go": "d"},
+				{"do": "照原样盖", "gain": {"silver": -10, "all": 2}},
+				{"do": "地卖给大户自己盖", "gain": {"silver": 16, "all": -3}}]},
+		"c": {"post": "watch", "title": "抓到一个人", "why": "他认了，可他连火从哪边起的都说不对。",
+			"ways": [
+				{"do": "放了，重新查", "gain": {"fame": 3, "silver": -5}, "go": "b"},
+				{"do": "就他了", "gain": {"all": 1, "last": {"for": 3, "name": "冤案的闲话", "gain": {"fame": -1}}}},
+				{"do": "押着，对外不说", "gain": {"all": -2}, "go": "b"}]},
+		"d": {"post": "learn", "title": "新街上的第一间铺子", "why": "拆迁的人家没有都回来，回来的开了书铺。",
+			"ways": [
+				{"do": "免他们三年税", "gain": {"silver": -8, "all": 3}},
+				{"do": "请他们写下那一夜", "gain": {"lore": 9, "fame": 3}},
+				{"do": "办一场重开的典礼", "gain": {"purse": -6, "fame": 5}}]}},
+	"goldrush": {
+		"a": {"post": "fin", "about": "town", "title": "{镇}的河里有金沙", "why": "消息传得比马快，三天来了上千人。",
+			"ways": [
+				{"do": "官府圈起来", "gain": {"silver": -8, "town": -3}, "go": "b"},
+				{"do": "谁淘到归谁，抽一成", "gain": {"silver": 12, "folk": 10}, "go": "c"},
+				{"do": "赶走，怕误农时", "gain": {"town": 4, "fame": -2}}]},
+		"b": {"post": "war", "about": "town", "title": "夜里有人翻墙", "why": "{镇}的金场天天丢沙，守兵也不干净。",
+			"ways": [
+				{"do": "换一批守兵", "gain": {"purse": -6, "last": {"for": 4, "name": "{镇}金场", "gain": {"silver": 7}}}, "go": "d"},
+				{"do": "许守兵分一份", "gain": {"court": 2, "last": {"for": 4, "name": "{镇}金场", "gain": {"silver": 5}}}, "go": "d"},
+				{"do": "抓几个吊起来", "gain": {"town": -9, "all": -1}, "go": "c"}]},
+		"c": {"post": "watch", "about": "town", "title": "{镇}没人种地了", "why": "田荒着，酒馆开了二十家，一天一场命案。",
+			"ways": [
+				{"do": "派人去立规矩", "gain": {"silver": -8, "town": 6}, "go": "d"},
+				{"do": "收酒税", "gain": {"silver": 16, "town": -5}, "go": "d"},
+				{"do": "封河三年", "gain": {"town": -8, "grain": 8}}]},
+		"d": {"post": "work", "about": "town", "title": "金子淘完了", "why": "{镇}剩下一条翻烂的河，和一群不知道往哪去的人。",
+			"ways": [
+				{"do": "修河，分田", "gain": {"purse": -10, "folk": 8, "last": {"for": 4, "name": "{镇}的新田", "gain": {"grain": 5}}}},
+				{"do": "请他们去别处开矿", "gain": {"iron": 16, "folk": -10}},
+				{"do": "各回各家", "gain": {"folk": -12, "town": -4}}]}},
+	"pretender": {
+		"a": {"post": "head", "about": "town", "title": "{镇}冒出一位王孙", "why": "他说自己是前朝的血脉，有玉佩为证，跟着走的已有几百人。",
+			"ways": [
+				{"do": "派人去验玉佩", "gain": {"silver": -4}, "go": "b"},
+				{"do": "派兵去抓", "gain": {"men": -4, "town": -6}, "go": "c"},
+				{"do": "请他来都城住下", "gain": {"silver": -8, "court": -3}, "go": "d"}]},
+		"b": {"post": "learn", "about": "town", "title": "玉佩是真的，人未必", "why": "先生们翻遍旧谱，{镇}那位说得上祖父，说不上祖母。",
+			"ways": [
+				{"do": "照实贴出来", "gain": {"lore": 4, "luck": [0.6, {"town": 8, "fame": 3}, {"town": -6}]}, "go": "c"},
+				{"do": "说全是假的", "gain": {"luck": [0.5, {"all": 1}, {"fame": -5, "town": -5}]}, "go": "c"},
+				{"do": "认下，给个闲职", "gain": {"silver": -10, "court": -2, "all": 2}}]},
+		"c": {"post": "head", "about": "town", "title": "他的人不肯散", "why": "{镇}的城门叫他们守住了，说要见你一面。",
+			"ways": [
+				{"do": "去见", "gain": {"luck": [0.7, {"town": 12, "fame": 5}, {"shake": 3}]}},
+				{"do": "围住，断粮", "gain": {"men": -6, "town": -10, "silver": 6}},
+				{"do": "许他一片荒地", "gain": {"grain": -10, "town": 6, "fame": 2}}]},
+		"d": {"post": "head", "title": "王孙开始见客", "why": "几位镇长都去拜过他，出来时不肯说谈了什么。",
+			"ways": [
+				{"do": "把他封出去", "gain": {"silver": -8, "court": 2}},
+				{"do": "请他当众认你", "gain": {"luck": [0.6, {"court": 7, "fame": 4}, {"shake": 4, "court": -4}]}},
+				{"do": "叫监察官盯着", "gain": {"silver": -4, "court": -3}}]}}
+},
+
+"waves": {
+	"drought": {"post": "fin", "title": "天下大旱", "why": "从山里到海边都不下雨，哪一国的粮都不够吃。",
+		"ways": [
+			{"do": "开仓，和各国匀着吃", "side": 1, "gain": {"grain": -14}, "good": {"fame": 4}, "bad": {"fame": 3}},
+			{"do": "关上仓门，先顾自家", "side": 0, "gain": {}, "good": {}, "bad": {}},
+			{"do": "囤起来，等涨价", "side": -1, "gain": {"silver": -6}, "good": {"silver": 14, "fame": -4}, "bad": {"silver": 26, "fame": -5}}],
+		"good": {"text": "各国的粮车走到了一处，没有哪一国断炊。", "gain": {"last": {"for": 3, "name": "各国通粮", "gain": {"grain": 4}}}},
+		"bad": {"text": "各国都关着仓门，粮价飞涨，路上全是逃荒的人。", "gain": {"last": {"for": 3, "name": "大旱", "gain": {"grain": -6, "all": -1}}}}},
+	"plague": {"post": "learn", "title": "时疫过境", "why": "先是港口，再是驿站，没有哪一国的城门挡得住它。",
+		"ways": [
+			{"do": "通报病情，合伙配药", "side": 1, "gain": {"purse": -7}, "good": {"lore": 8, "fame": 3}, "bad": {"lore": 4, "fame": 2}},
+			{"do": "封门自保", "side": 0, "gain": {"silver": -6}, "good": {}, "bad": {}},
+			{"do": "瞒着，照常做买卖", "side": -1, "gain": {"silver": 8}, "good": {"fame": -5}, "bad": {"fame": -7, "all": -2}}],
+		"good": {"text": "几国的郎中凑出了方子，病退得比谁想的都快。", "gain": {"last": {"for": 3, "name": "各国同方", "gain": {"all": 1}}}},
+		"bad": {"text": "各国各瞒各的，病转了一圈又回来了。", "gain": {"last": {"for": 3, "name": "时疫", "gain": {"all": -1, "silver": -3}}}}},
+	"pirates": {"post": "war", "title": "商路上闹大盗", "why": "船队和驼队接连被劫，匪首放话：哪国的钱都要。",
+		"ways": [
+			{"do": "出兵合剿", "side": 1, "gain": {"purse": -6, "men": -5}, "good": {"fame": 4, "drill": 0.4}, "bad": {"fame": 2, "drill": 0.3}},
+			{"do": "护好自家的路", "side": 0, "gain": {"purse": -3}, "good": {}, "bad": {}},
+			{"do": "暗里替他们销赃", "side": -1, "gain": {"silver": 14}, "good": {"fame": -7, "court": -3}, "bad": {"silver": 8, "fame": -5}}],
+		"good": {"text": "几国的兵把匪巢围了三面，商路又通了。", "gain": {"last": {"for": 4, "name": "商路太平", "gain": {"silver": 4}}}},
+		"bad": {"text": "谁都不肯多走一步，匪越闹越大。", "gain": {"last": {"for": 3, "name": "商路断绝", "gain": {"silver": -5}}}}},
+	"silver": {"post": "fin", "title": "银价大跌", "why": "远方运来大批白银，手里的钱一天比一天不值钱。",
+		"ways": [
+			{"do": "一起收银，稳住价", "side": 1, "gain": {"silver": -14}, "good": {"silver": 10, "fame": 3}, "bad": {"fame": 2}},
+			{"do": "先看看别国", "side": 0, "gain": {}, "good": {}, "bad": {}},
+			{"do": "趁乱多铸一批", "side": -1, "gain": {"silver": 16, "price": 5}, "good": {"fame": -4}, "bad": {"price": 4}}],
+		"good": {"text": "各国一起收银，钱价稳住了。", "gain": {"price": -4}},
+		"bad": {"text": "人人都在抛，各国的物价一起往上蹿。", "gain": {"price": 7, "all": -1}}},
+	"migrants": {"post": "work", "title": "北边的人往南走", "why": "几个草原部族遭了雪灾，十几万人赶着羊群过来了。",
+		"ways": [
+			{"do": "划地安置，各国分担", "side": 1, "gain": {"grain": -9, "purse": -4}, "good": {"men": 8, "fame": 3}, "bad": {"fame": 3, "grain": -5}},
+			{"do": "放他们过境", "side": 0, "gain": {"all": -1}, "good": {}, "bad": {}},
+			{"do": "堵回去", "side": -1, "gain": {"men": -4}, "good": {"fame": -4}, "bad": {"fame": -4}}],
+		"good": {"text": "各国各收一些，来的人开了荒，也教会大家养马。", "gain": {"last": {"for": 4, "name": "草原来的人", "gain": {"grain": 4}}}},
+		"bad": {"text": "没人肯收，饿急了的人开始抢。", "gain": {"last": {"for": 3, "name": "流寇", "gain": {"all": -1, "grain": -4}}}}},
+	"atlas": {"post": "learn", "title": "合修一部天下图志", "why": "有位老先生走遍各国，想请大家把各自的山川水路都拿出来。",
+		"ways": [
+			{"do": "拿出来，再派人帮忙", "side": 1, "gain": {"purse": -8}, "good": {"map": 5, "fame": 3}, "bad": {"lore": 4}},
+			{"do": "等修好了抄一份", "side": 0, "gain": {}, "good": {}, "bad": {}},
+			{"do": "交一份假的", "side": -1, "gain": {}, "good": {"fame": -6}, "bad": {"fame": -3}}],
+		"good": {"text": "图志修成了，每一国都抄了一部带回去。", "gain": {"last": {"for": 3, "name": "天下图志", "gain": {"lore": 4}}}},
+		"bad": {"text": "大半的图是空白的，老先生把稿子锁进了箱子。", "gain": {"lore": -3}}},
+	"winter": {"post": "work", "title": "百年不遇的寒冬", "why": "大河封冻，驿路断了，哪一国的柴都不够烧。",
+		"ways": [
+			{"do": "各出人手，把路打通", "side": 1, "gain": {"purse": -8}, "good": {"fame": 3, "all": 2}, "bad": {"fame": 2, "all": 1}},
+			{"do": "关起门烤火", "side": 0, "gain": {"grain": -4}, "good": {}, "bad": {}},
+			{"do": "高价卖柴炭", "side": -1, "gain": {"iron": -6, "silver": 12}, "good": {"fame": -4}, "bad": {"silver": 8, "fame": -6}}],
+		"good": {"text": "路一段一段接上了，各国的货又走动起来。", "gain": {"last": {"for": 2, "name": "雪路畅通", "gain": {"silver": 4}}}},
+		"bad": {"text": "路断了一整季，冻饿而死的数不过来。", "gain": {"all": -3, "last": {"for": 2, "name": "寒冬", "gain": {"grain": -5}}}}}
+}
+}
